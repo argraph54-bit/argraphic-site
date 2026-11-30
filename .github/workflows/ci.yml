@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validation HTML
+        run: npx --yes html-validate@8 index.html 404.html
+      - name: Syntaxe JavaScript
+        run: node --check assets/js/main.js
+      - name: Ressources locales référencées
+        run: |
+          missing=0
+          for f in $(grep -ohE '(src|href)="[^"#:]+"' index.html 404.html | sed -E 's/.*="([^"]*)"/\1/' | sort -u); do
+            [ "$f" = "./" ] && continue
+            if [ ! -e "$f" ]; then echo "Manquant : $f"; missing=1; fi
+          done
+          exit $missing
+      - name: Poids des images (< 400 Ko chacune)
+        run: |
+          big=$(find assets/img -type f -size +400k)
+          if [ -n "$big" ]; then echo "Images trop lourdes :"; echo "$big"; exit 1; fi
+      - name: Smoke test serveur
+        run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          sleep 2
+          for p in / /assets/css/style.css /assets/js/main.js /assets/img/hero-wine-glass.jpg; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$p")
+            echo "$p -> $code"; [ "$code" = "200" ] || exit 1
+          done
