@@ -26,8 +26,8 @@
   </svg>
 
   <!-- ================= NAVIGATION ================= -->
-  <nav class="nav" aria-label="Navigation principale">
-    <a class="nav__logo" href="./" aria-label="ARGraphic — accueil">
+  <nav class="nav" aria-label="Navigation principale" data-i18n-aria="navAria">
+    <a class="nav__logo" href="./" aria-label="ARGraphic — accueil" data-i18n-aria="homeAria">
       <span class="nav__logo-ar">AR</span><span class="nav__logo-name">Graphic</span>
     </a>
     <a class="nav__contact" href="contact.html" data-i18n="contact">Contact</a>
@@ -37,7 +37,7 @@
         <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
       </button>
       <!-- [html-validate-disable-next prefer-native-element -- liste personnalisée conforme à la maquette, navigable au clavier] -->
-      <ul class="lang__list" role="listbox" aria-label="Langue" hidden>
+      <ul class="lang__list" role="listbox" aria-label="Langue" data-i18n-aria="langList" hidden>
         <li role="option" data-lang="fr" aria-selected="true" tabindex="-1">Fr</li>
         <li role="option" data-lang="en" aria-selected="false" tabindex="-1">En</li>
       </ul>
@@ -74,7 +74,7 @@
         <svg class="plan__icon" aria-hidden="true"><use href="#i-cafe"/></svg>
         <h2 class="plan__name" data-i18n="p.n1">Essentiel</h2>
         <p class="plan__from" data-i18n="p.from">à partir de</p>
-        <p class="plan__price">1 200 €</p>
+        <p class="plan__price" data-i18n="p.price1">1 200 €</p>
         <ul class="plan__list">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.f1a">1 à 3 pages</span></li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.f1b">Adapté mobile</span></li>
@@ -87,7 +87,7 @@
         <svg class="plan__icon" aria-hidden="true"><use href="#i-soft"/></svg>
         <h2 class="plan__name" data-i18n="p.n2">Signature</h2>
         <p class="plan__from" data-i18n="p.from">à partir de</p>
-        <p class="plan__price">2 500 €</p>
+        <p class="plan__price" data-i18n="p.price2">2 500 €</p>
         <ul class="plan__list">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.f2a">5 à 8 pages</span></li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.f2b">Pages immersives</span></li>
@@ -100,7 +100,7 @@
         <svg class="plan__icon" aria-hidden="true"><use href="#i-energisante"/></svg>
         <h2 class="plan__name" data-i18n="p.n3">Premium</h2>
         <p class="plan__from" data-i18n="p.since">dès</p>
-        <p class="plan__price">4 500 €</p>
+        <p class="plan__price" data-i18n="p.price3">4 500 €</p>
         <ul class="plan__list">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.f3a">Pages illimitées</span></li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="p.f3b">Boutique en ligne</span></li>
