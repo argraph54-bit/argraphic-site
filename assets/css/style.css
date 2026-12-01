@@ -103,12 +103,13 @@ button, input { font: inherit; }
 
 /* --- Nav pill --- */
 .nav {
-  position: absolute;
-  z-index: 10;
-  top: 16px; left: 50%;
+  position: fixed;
+  z-index: 50;
+  top: 18px; left: 50%;
   transform: translateX(-50%);
-  display: flex; align-items: center; gap: 14px;
-  padding: 6px 14px 6px 6px;
+  display: flex; align-items: center; gap: 20px;
+  padding: 7px 20px 7px 7px;
+  transition: top .35s var(--ease-out), padding .35s var(--ease-out), background .35s, box-shadow .35s;
   border-radius: 999px;
   background: rgba(10, 10, 10, .72);
   border: 1px solid rgba(255, 255, 255, .14);
@@ -124,22 +125,26 @@ button, input { font: inherit; }
 }
 
 .nav__logo {
-  width: 52px; height: 52px;
+  width: 66px; height: 66px;
+  transition: width .35s var(--ease-out), height .35s var(--ease-out);
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, .85);
   display: grid; place-content: center; text-align: center;
   text-decoration: none; line-height: 1;
   background: #000;
 }
-.nav__logo-ar { display: block; font-weight: 900; font-size: 15px; letter-spacing: -.04em; }
-.nav__logo-name { display: block; font-weight: 500; font-size: 8px; margin-top: 1px; }
+.nav__logo-ar { display: block; font-weight: 900; font-size: 19px; letter-spacing: -.04em; }
+.nav__logo-name { display: block; font-weight: 500; font-size: 10px; margin-top: 1px; }
+
+.nav.is-scrolled { top: 12px; background: rgba(10, 10, 10, .86); box-shadow: 0 10px 34px rgba(0, 0, 0, .5); }
+.nav.is-scrolled .nav__logo { width: 58px; height: 58px; }
 
 .nav__contact {
   display: inline-flex; align-items: center;
-  height: 34px; padding: 0 22px;
+  height: 44px; padding: 0 30px;
   border-radius: 999px;
   background: var(--white); color: var(--black);
-  font-weight: 700; font-size: 13px; text-decoration: none;
+  font-weight: 700; font-size: 15px; text-decoration: none;
   transition: transform .25s var(--ease-out), box-shadow .25s;
 }
 .nav__contact:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(255, 255, 255, .25); }
@@ -149,10 +154,10 @@ button, input { font: inherit; }
 .lang__btn {
   display: inline-flex; align-items: center; gap: 6px;
   background: none; border: 0; color: var(--white);
-  font-size: 13px; font-weight: 500; cursor: pointer;
-  padding: 6px 4px; border-radius: 6px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  padding: 8px 4px; border-radius: 6px;
 }
-.lang__btn svg { width: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .25s; }
+.lang__btn svg { width: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .25s; }
 .lang__btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .lang__list {
   position: absolute; top: calc(100% + 10px); right: -8px;
@@ -163,20 +168,69 @@ button, input { font: inherit; }
   box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
 }
 .lang__list li {
-  padding: 6px 10px; border-radius: 6px;
-  font-size: 13px; cursor: pointer;
+  padding: 8px 12px; border-radius: 6px;
+  font-size: 15px; cursor: pointer;
   transition: background .2s, color .2s;
 }
 .lang__list li:hover, .lang__list li:focus { background: var(--white); color: var(--black); outline: none; }
 .lang__list li[aria-selected="true"] { font-weight: 700; }
 
 /* --- CLICK --- */
+/* --- Menu déroulant (CLICK + verre) --- */
+.drop {
+  position: absolute; z-index: 20;
+  top: 34px; right: var(--gutter);
+  animation: riseIn 1s .5s var(--ease-out) both;
+}
 .hero__click {
-  position: absolute; z-index: 5;
-  top: 30px; right: var(--gutter);
   display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 2px;
+  background: none; border: 0; color: var(--white); cursor: pointer;
   font-weight: 800; font-size: 15px; letter-spacing: .04em;
   text-decoration: none;
+}
+.hero__click[aria-expanded="true"] .hero__click-glass {
+  animation: none;
+  transform: rotate(-135deg);
+}
+.hero__click[aria-expanded="true"] .hero__click-arrow { transform: rotate(90deg); }
+.hero__click-glass { transition: transform .5s var(--ease-out); }
+.drop__menu {
+  position: absolute; top: calc(100% + 14px); right: 0;
+  width: 230px; padding: 10px 0;
+  background: var(--white); color: var(--black);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+  transform-origin: 90% 0;
+  animation: dropOpen .4s var(--ease-out) both;
+}
+.drop__menu[hidden] { display: none; }
+@keyframes dropOpen {
+  from { opacity: 0; transform: translateY(-10px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+.drop__menu li { opacity: 0; animation: dropItem .35s var(--ease-out) forwards; }
+.drop__menu li:nth-child(1) { animation-delay: .05s; }
+.drop__menu li:nth-child(2) { animation-delay: .08s; }
+.drop__menu li:nth-child(3) { animation-delay: .11s; }
+.drop__menu li:nth-child(4) { animation-delay: .14s; }
+.drop__menu li:nth-child(5) { animation-delay: .17s; }
+.drop__menu li:nth-child(6) { animation-delay: .2s; }
+.drop__menu li:nth-child(7) { animation-delay: .23s; }
+.drop__menu li:nth-child(8) { animation-delay: .26s; }
+@keyframes dropItem {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+.drop__menu a {
+  display: block;
+  padding: 9px 24px;
+  font-weight: 800; font-size: 14px; letter-spacing: .02em; text-transform: uppercase;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+.drop__menu a:hover, .drop__menu a:focus-visible {
+  background: var(--black); color: var(--white); outline: none;
 }
 .hero__click svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .hero__click-arrow { width: 12px; transition: transform .3s var(--ease-out); }
@@ -197,7 +251,7 @@ button, input { font: inherit; }
   max-width: 640px;
 }
 .hero__title { line-height: .9; }
-.hero__title > span { display: block; animation: riseIn 1s var(--ease-out) both; }
+.hero__title > span { display: block; }
 .hero__title-ar {
   font-weight: 900;
   font-size: clamp(84px, 11vw, 168px);
@@ -208,20 +262,19 @@ button, input { font: inherit; }
   font-weight: 500;
   font-size: clamp(60px, 8.2vw, 126px);
   letter-spacing: -.01em;
-  animation-delay: .12s !important;
 }
 .hero__tagline {
   margin-top: clamp(22px, 3.4vh, 36px);
   font-weight: 700;
   font-size: clamp(19px, 1.8vw, 26px);
-  animation: riseIn 1s .24s var(--ease-out) both;
+  animation: slideInLeft 1s .7s var(--ease-out) both;
 }
 .hero__text {
   margin-top: 14px;
   max-width: 560px;
   font-size: clamp(14px, 1.15vw, 17px);
   color: rgba(255, 255, 255, .88);
-  animation: riseIn 1s .34s var(--ease-out) both;
+  animation: slideInLeft 1s .85s var(--ease-out) both;
 }
 .hero__choose {
   position: absolute;
@@ -229,7 +282,24 @@ button, input { font: inherit; }
   bottom: calc(var(--ticker-h) + clamp(26px, 5vh, 54px));
   font-weight: 700;
   font-size: clamp(18px, 1.6vw, 23px);
-  animation: riseIn 1s .45s var(--ease-out) both;
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-80px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Texte découpé lettre par lettre (JS) */
+.split-word { display: inline-block; white-space: nowrap; }
+.split-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.6em);
+  animation: charUp .7s var(--ease-out) forwards;
+  animation-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--step, 40ms));
+}
+@keyframes charUp {
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes riseIn {
@@ -276,7 +346,7 @@ button, input { font: inherit; }
    ========================================================= */
 .univers {
   position: relative;
-  height: calc(var(--vh) * 440);
+  height: calc(var(--vh) * 300);
   background: var(--paper);
   color: var(--ink);
 }
@@ -290,7 +360,7 @@ button, input { font: inherit; }
 
 .brand-mini {
   position: absolute; z-index: 3;
-  top: clamp(28px, 6vh, 56px); left: 0; right: 0;
+  top: clamp(100px, 13vh, 128px); left: 0; right: 0;
   text-align: center;
   font-weight: 900; font-size: clamp(16px, 1.5vw, 22px); letter-spacing: .01em;
 }
@@ -524,6 +594,15 @@ button, input { font: inherit; }
   font-weight: 800; font-size: 15px;
 }
 
+.footer__mail {
+  position: absolute;
+  right: var(--gutter); bottom: clamp(18px, 4vh, 36px);
+  font-weight: 700; font-size: 15px; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size .35s var(--ease-out);
+}
+.footer__mail:hover, .footer__mail:focus-visible { background-size: 100% 1.5px; }
+
 /* =========================================================
    RESPONSIVE
    ========================================================= */
@@ -542,12 +621,15 @@ button, input { font: inherit; }
     -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   }
-  .nav { gap: 10px; padding: 5px 10px 5px 5px; }
-  .nav__logo { width: 42px; height: 42px; }
-  .nav__logo-ar { font-size: 12px; }
-  .nav__logo-name { font-size: 7px; }
-  .nav__contact { height: 30px; padding: 0 16px; font-size: 12px; }
-  .hero__click { top: auto; bottom: calc(var(--ticker-h) + 28px); right: var(--gutter); font-size: 13px; }
+  .nav { gap: 12px; padding: 5px 14px 5px 5px; }
+  .nav__logo, .nav.is-scrolled .nav__logo { width: 50px; height: 50px; }
+  .nav__logo-ar { font-size: 15px; }
+  .nav__logo-name { font-size: 8px; }
+  .nav__contact { height: 36px; padding: 0 20px; font-size: 13px; }
+  .lang__btn, .lang__list li { font-size: 14px; }
+  .drop { top: auto; bottom: calc(var(--ticker-h) + 22px); right: var(--gutter); }
+  .hero__click { font-size: 13px; }
+  .drop__menu { top: auto; bottom: calc(100% + 10px); transform-origin: 90% 100%; width: 200px; }
   .hero__click-glass { width: 20px; }
   .hero__content { padding-top: 124px; }
   .hero__choose { bottom: calc(var(--ticker-h) + 28px); font-size: 16px; }
@@ -555,11 +637,12 @@ button, input { font: inherit; }
   .ticker__track svg { width: 22px; height: 22px; }
   .card { --cw: clamp(110px, 34vw, 160px); }
   .univers__title { top: 34%; }
+  .footer__mail { right: auto; left: var(--gutter); bottom: calc(clamp(18px, 4vh, 36px) + 26px); font-size: 14px; }
 }
 
 @media (max-width: 380px) {
   .nav__logo-name { display: none; }
-  .hero__click { display: none; }
+  .drop { display: none; }
 }
 
 @media (max-height: 640px) and (min-width: 761px) {

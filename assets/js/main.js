@@ -31,6 +31,64 @@
   }
 
   /* ---------------------------------------------------------
+     1b. Texte lettre par lettre (titre AR Graphic,
+         « Choisissez votre univers ! ») : chaque lettre
+         monte depuis le bas avec un léger décalage.
+     --------------------------------------------------------- */
+  function splitLetters(el) {
+    const text = el.textContent.trim();
+    const delay = parseInt(el.dataset.splitDelay || "0", 10);
+    const step = parseInt(el.dataset.splitStep || "40", 10);
+    el.textContent = "";
+    if (!el.closest("[aria-label]") || el.closest("[aria-label]") === el) el.setAttribute("aria-label", text);
+    let i = 0;
+    text.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { el.appendChild(document.createTextNode(" ")); return; }
+      const word = document.createElement("span");
+      word.className = "split-word";
+      word.setAttribute("aria-hidden", "true");
+      Array.from(part).forEach((ch) => {
+        const c = document.createElement("span");
+        c.className = "split-char";
+        c.textContent = ch;
+        c.style.setProperty("--i", String(i++));
+        c.style.setProperty("--d", delay + "ms");
+        c.style.setProperty("--step", step + "ms");
+        word.appendChild(c);
+      });
+      el.appendChild(word);
+    });
+  }
+  $$("[data-split]").forEach(splitLetters);
+
+  /* ---------------------------------------------------------
+     1c. Menu déroulant qui part du verre de vin (CLICK)
+     --------------------------------------------------------- */
+  const drop = $("[data-drop]");
+  if (drop) {
+    const dBtn = $(".drop__btn", drop);
+    const dMenu = $(".drop__menu", drop);
+    const dLinks = $$("a", dMenu);
+    const setOpen = (open, focusBtn) => {
+      dMenu.hidden = !open;
+      dBtn.setAttribute("aria-expanded", String(open));
+      if (open && dLinks[0]) dLinks[0].focus({ preventScroll: true });
+      if (!open && focusBtn) dBtn.focus({ preventScroll: true });
+    };
+    dBtn.addEventListener("click", () => setOpen(dMenu.hidden));
+    dLinks.forEach((a, i) => {
+      a.addEventListener("click", () => setOpen(false));
+      a.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") { e.preventDefault(); dLinks[(i + 1) % dLinks.length].focus({ preventScroll: true }); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); dLinks[(i - 1 + dLinks.length) % dLinks.length].focus({ preventScroll: true }); }
+      });
+    });
+    drop.addEventListener("keydown", (e) => { if (e.key === "Escape" && !dMenu.hidden) setOpen(false, true); });
+    document.addEventListener("click", (e) => { if (!drop.contains(e.target) && !dMenu.hidden) setOpen(false); });
+  }
+
+  /* ---------------------------------------------------------
      2. Univers : cartes 1 → 8 qui s'entassent au scroll,
         puis se « splittent » en grille, effacement du titre
         et apparition du bouton devis.
@@ -75,7 +133,7 @@
 
     // Pile : sous le titre, toujours entièrement visible.
     const stackY = Math.min(vh * 0.24, vh / 2 - cw / 2 - 24);
-    geo = { vh, cw, grid, scale, stackY, enterY: vh / 2 + cw * 1.2 };
+    geo = { vh, cw, grid, scale, stackY };
   }
 
   function updateUnivers() {
@@ -85,14 +143,14 @@
     let allInGrid = true;
 
     cards.forEach((card, i) => {
-      // Phase A : entrée + entassement (0.03 → ~0.6)
-      const a = easeOut(clamp((p - (0.03 + i * 0.065)) / 0.12));
-      const x0 = lerp(0, JITTER[i], a);
-      const y0 = lerp(geo.enterY, geo.stackY - i * 3, a);
-      const r0 = lerp(ROT[i] * 2.2, ROT[i], a);
+      // État de départ : les 8 cartes déjà empilées sous le titre
+      // (pas d'animation d'entrée au scroll).
+      const x0 = JITTER[i];
+      const y0 = geo.stackY - i * 3;
+      const r0 = ROT[i];
 
-      // Phase B : split en grille (0.62 → ~0.87)
-      const b = easeInOut(clamp((p - 0.62 - i * 0.01) / 0.18));
+      // Split en grille (0.12 → ~0.6)
+      const b = easeInOut(clamp((p - 0.12 - i * 0.015) / 0.38));
       if (b < 1) allInGrid = false;
       const g = geo.grid[i];
       const x = lerp(x0, g.x, b);
@@ -106,14 +164,14 @@
 
     // Effacement de « Choisissez votre univers ! »
     titleLines.forEach((line, i) => {
-      const t = easeInOut(clamp((p - 0.58 - i * 0.04) / 0.14));
+      const t = easeInOut(clamp((p - 0.06 - i * 0.05) / 0.26));
       line.style.clipPath = `inset(0 0 0 ${(t * 100).toFixed(2)}%)`;
       line.style.webkitClipPath = line.style.clipPath;
       line.style.opacity = String(1 - t * 0.4);
     });
 
     // Bouton devis
-    const d = clamp((p - 0.84) / 0.1);
+    const d = clamp((p - 0.6) / 0.14);
     const db = d > 0 ? easeBack(d) : 0;
     devis.style.opacity = String(clamp(d * 1.4));
     devis.style.transform = `translate(-50%, ${((1 - db) * 30).toFixed(1)}px) scale(${(0.9 + 0.1 * db).toFixed(3)})`;
@@ -188,6 +246,12 @@
     if (animated) { measureUnivers(); render(); }
     else { resetUnivers(); resetOutro(); }
   }
+
+  // Barre de navigation fixe : style compact dès qu'on a défilé.
+  const nav = $(".nav");
+  const updateNav = () => { if (nav) nav.classList.toggle("is-scrolled", window.scrollY > 40); };
+  window.addEventListener("scroll", updateNav, { passive: true });
+  updateNav();
 
   window.addEventListener("scroll", requestRender, { passive: true });
   window.addEventListener("resize", () => { if (animated) { measureUnivers(); requestRender(); } });
@@ -265,6 +329,8 @@
         if (endpoint) {
           const res = await fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
           if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json().catch(() => ({}));
+          if (data.success === false || data.success === "false") throw new Error(data.message || "refusé");
           setStatus(t("sent"), "ok");
         } else {
           // Aucun service d'envoi configuré : mode démonstration.
@@ -299,7 +365,7 @@
     contactUs: "Contact us",
     name: "Name", namePh: "Name*",
     send: "Send",
-    langBtn: "Change language", clickAria: "Click: choose your universe", tickerAria: "Our universes",
+    langBtn: "Change language", clickAria: "Choose your universe", tickerAria: "Our universes",
     docTitle: "ARGraphic — Web designer for the drinks industry",
   };
   const MSG = {
@@ -319,7 +385,7 @@
     },
   };
   const FR = {};
-  $$("[data-i18n]").forEach((el) => { FR[el.dataset.i18n] = el.textContent; });
+  $$("[data-i18n]").forEach((el) => { FR[el.dataset.i18n] = el.hasAttribute("data-split") ? el.getAttribute("aria-label") : el.textContent; });
   $$("[data-i18n-ph]").forEach((el) => { FR[el.dataset.i18nPh] = el.placeholder; });
   $$("[data-i18n-aria]").forEach((el) => { FR[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
   FR.docTitle = document.title;
@@ -330,7 +396,12 @@
   function setLang(next) {
     lang = next === "en" ? "en" : "fr";
     const dict = lang === "en" ? EN : FR;
-    $$("[data-i18n]").forEach((el) => { const v = dict[el.dataset.i18n]; if (v) el.textContent = v; });
+    $$("[data-i18n]").forEach((el) => {
+      const v = dict[el.dataset.i18n];
+      if (!v) return;
+      el.textContent = v;
+      if (el.hasAttribute("data-split")) splitLetters(el);
+    });
     $$("[data-i18n-ph]").forEach((el) => { const v = dict[el.dataset.i18nPh]; if (v) el.placeholder = v; });
     $$("[data-i18n-aria]").forEach((el) => { const v = dict[el.dataset.i18nAria]; if (v) el.setAttribute("aria-label", v); });
     document.title = dict.docTitle;

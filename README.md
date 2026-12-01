@@ -19,7 +19,7 @@ Puis ouvrir <http://localhost:5500>. (Port différent : `-Port 8080`.)
 index.html            page unique
 404.html              page d'erreur
 assets/css/style.css  styles + responsive + mode mouvement réduit
-assets/js/main.js     animations au scroll, langue Fr/En, formulaire
+assets/js/main.js     animations (scroll, lettres), menu déroulant, langue Fr/En, formulaire
 assets/img/           visuels exportés de la maquette (optimisés)
 serve.ps1             serveur statique local
 ```
@@ -28,8 +28,12 @@ serve.ps1             serveur statique local
 
 | Note Figma | Implémentation |
 |---|---|
+| Titre AR Graphic lettre par lettre depuis le bas | Lettres découpées en JS, apparition décalée (`data-split`) |
+| Sous-titre et paragraphe qui rentrent par la gauche | Glissement depuis la gauche à l'ouverture |
+| « Choisissez votre univers ! » lettre par lettre avec un léger délai | Même effet, démarré après le titre |
+| Menu dropdown depuis le verre (CLICK) | Le verre bascule, liste des 8 univers ; survol noir / texte blanc |
 | Animation carrousel automatique | Bandeau des univers en défilement infini (pause au survol) |
-| Scroll animation card 1 à 8, cartes entassées | Section « sticky » : les 8 cartes arrivent une à une et s'empilent |
+| Cartes entassées | Les 8 cartes sont déjà empilées sous le titre à l'arrivée sur la section |
 | Split comme la page « Choose card end » | Les cartes s'écartent en grille 4×2 (2×4 sur mobile) |
 | Bouton devis + effacement de « Choisissez votre univers ! » | Titre effacé (clip-path) puis apparition du bouton « Demander un devis » |
 | Effet de lumière sur ARGraphic | Reflet lumineux qui balaie le logo + halo |
@@ -39,7 +43,11 @@ serve.ps1             serveur statique local
 
 ## Formulaire de contact
 
-Le formulaire valide les champs côté client. **Aucun service d'envoi n'est branché** : renseigner l'URL d'un service (Formspree, Netlify Forms, API…) dans l'attribut `data-endpoint` de la balise `<form>` avant la mise en production. Sans cet attribut, un message « démo » s'affiche.
+Le formulaire envoie les messages à **argraph54@gmail.com** via [FormSubmit](https://formsubmit.co) (gratuit, sans compte).
+Au tout premier envoi, FormSubmit envoie un e-mail d'activation à cette adresse : il faut cliquer sur le lien une seule fois pour activer la réception.
+L'adresse est aussi affichée en lien `mailto:` en bas du pied de page.
+
+La barre de navigation est fixe : elle suit le défilement et se resserre légèrement après les premiers pixels.
 
 ## Déploiement
 
