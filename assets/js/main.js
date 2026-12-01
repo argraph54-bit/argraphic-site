@@ -235,6 +235,82 @@
   }
 
   /* ---------------------------------------------------------
+     3b. Pages Contact / Tarifs / Devis : le footer monte au
+         scroll pendant que la dernière ligne s'efface (même
+         principe que l'outro de la page d'accueil).
+     --------------------------------------------------------- */
+  const pageFooter = $("[data-footer-reveal]");
+  const pageFooterInner = pageFooter && $(".site-footer__inner", pageFooter);
+  const footerKids = pageFooterInner ? Array.from(pageFooterInner.children) : [];
+  const footerFades = $$("[data-footer-fade]");
+
+  function updateFooterReveal() {
+    if (!pageFooter) return;
+    const vh = window.innerHeight;
+    const rect = pageFooter.getBoundingClientRect();
+    const h = pageFooter.offsetHeight;
+    const p = clamp((vh - rect.top) / Math.min(h, vh));
+    const e = easeOut(p);
+    pageFooter.style.transform = `translate3d(0, ${((1 - e) * 38).toFixed(2)}%, 0)`;
+    footerKids.forEach((el, i) => {
+      const k = easeOut(clamp((p - 0.12 - i * 0.07) / 0.5));
+      el.style.opacity = String(k);
+      el.style.transform = `translate3d(0, ${((1 - k) * 34).toFixed(1)}px, 0)`;
+    });
+    footerFades.forEach((el) => {
+      const f = easeInOut(clamp((p - 0.1) / 0.6));
+      el.style.opacity = String(1 - f * 0.45);
+      el.style.filter = f > 0 ? `blur(${(f * 2).toFixed(1)}px)` : "";
+    });
+  }
+
+  function resetFooterReveal() {
+    if (pageFooter) pageFooter.style.transform = "";
+    footerKids.forEach((el) => { el.style.opacity = ""; el.style.transform = ""; });
+    footerFades.forEach((el) => { el.style.opacity = ""; el.style.filter = ""; });
+  }
+
+  // Blocs qui glissent depuis la gauche à leur arrivée à l'écran.
+  const revealEls = $$("[data-reveal]");
+  let revealObs = null;
+  function setupReveal() {
+    if (!revealEls.length) return;
+    if (!animated || !("IntersectionObserver" in window)) {
+      root.classList.remove("js-reveal");
+      if (revealObs) { revealObs.disconnect(); revealObs = null; }
+      return;
+    }
+    root.classList.add("js-reveal");
+    if (revealObs) return;
+    revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); revealObs.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach((el) => { if (!el.classList.contains("is-in")) revealObs.observe(el); });
+  }
+
+  // FAQ : ouverture / fermeture animées des <details>.
+  $$("[data-faq]").forEach((item) => {
+    const summary = $("summary", item);
+    const answer = $(".faq__a", item);
+    let anim = null;
+    summary.addEventListener("click", (e) => {
+      if (!animated || !answer.animate) return;
+      e.preventDefault();
+      if (anim) anim.cancel();
+      const opening = !item.open;
+      if (opening) item.open = true;
+      const full = answer.scrollHeight;
+      anim = answer.animate(
+        { height: opening ? ["0px", full + "px"] : [full + "px", "0px"], opacity: opening ? [0, 1] : [1, 0] },
+        { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" }
+      );
+      anim.onfinish = () => { anim = null; if (!opening) item.open = false; };
+    });
+  });
+
+  /* ---------------------------------------------------------
      Boucle de rendu (rAF, une seule frame par scroll)
      --------------------------------------------------------- */
   let ticking = false;
@@ -243,6 +319,7 @@
     if (!animated) return;
     updateUnivers();
     updateOutro();
+    updateFooterReveal();
   }
   function requestRender() {
     if (!ticking) { ticking = true; window.requestAnimationFrame(render); }
@@ -252,7 +329,8 @@
     animated = !motionQuery.matches;
     root.classList.toggle("static", !animated);
     if (animated) { measureUnivers(); render(); }
-    else { resetUnivers(); resetOutro(); }
+    else { resetUnivers(); resetOutro(); resetFooterReveal(); }
+    setupReveal();
   }
 
   // Barre de navigation fixe : style compact dès qu'on a défilé.
@@ -276,6 +354,7 @@
   const nameInput = $("#nom");
 
   function contactScrollTarget() {
+    if (!footer) return 0;
     if (animated && outro) {
       return outro.getBoundingClientRect().top + window.scrollY + outro.offsetHeight - outroSticky.clientHeight;
     }
@@ -288,7 +367,7 @@
     window.setTimeout(() => nameInput && nameInput.focus({ preventScroll: true }), smooth && animated ? 900 : 0);
   }
 
-  $$('a[href="#contact"]').forEach((link) => {
+  if (footer) $$('a[href="#contact"]').forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
       if (subjectField && link.dataset.subject) subjectField.value = link.dataset.subject;
@@ -302,55 +381,83 @@
         data-endpoint="" sur <form> = URL du service d'envoi
         (Formspree, Netlify Forms, API maison…).
      --------------------------------------------------------- */
-  const statusEl = $("[data-form-status]");
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  function setStatus(msg, type) {
-    statusEl.textContent = msg;
-    statusEl.classList.toggle("is-error", type === "error");
-    statusEl.classList.toggle("is-ok", type === "ok");
+  function fieldIsValid(input) {
+    const v = input.value.trim();
+    if (input.type === "email") return EMAIL_RE.test(v);
+    if (input.type === "tel") return v.replace(/\D/g, "").length >= 9;
+    return v.length >= 2;
   }
 
-  if (form) {
-    $$("input", form).forEach((input) => input.addEventListener("input", () => input.removeAttribute("aria-invalid")));
+  $$("[data-form]").forEach((frm) => {
+    const statusEl = $("[data-form-status]", frm);
+    const required = $$("input[required], textarea[required]", frm);
+    const setStatus = (msg, type) => {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("is-error", type === "error");
+      statusEl.classList.toggle("is-ok", type === "ok");
+    };
 
-    form.addEventListener("submit", async (e) => {
+    required.forEach((input) => input.addEventListener("input", () => input.removeAttribute("aria-invalid")));
+
+    frm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nom = form.nom.value.trim();
-      const email = form.email.value.trim();
       let firstInvalid = null;
-
-      if (nom.length < 2) { form.nom.setAttribute("aria-invalid", "true"); firstInvalid = firstInvalid || form.nom; }
-      if (!EMAIL_RE.test(email)) { form.email.setAttribute("aria-invalid", "true"); firstInvalid = firstInvalid || form.email; }
+      required.forEach((input) => {
+        if (!fieldIsValid(input)) {
+          input.setAttribute("aria-invalid", "true");
+          firstInvalid = firstInvalid || input;
+        }
+      });
       if (firstInvalid) {
-        setStatus(t("errFields"), "error");
-        firstInvalid.focus({ preventScroll: true });
+        setStatus(t(required.length > 2 ? "errFieldsAll" : "errFields"), "error");
+        firstInvalid.focus({ preventScroll: false });
         return;
       }
 
-      const btn = $(".form__submit", form);
+      const btn = $('[type="submit"]', frm);
       btn.disabled = true;
       setStatus(t("sending"), null);
-      const endpoint = form.dataset.endpoint;
+      const endpoint = frm.dataset.endpoint;
 
       try {
         if (endpoint) {
-          const res = await fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+          const res = await fetch(endpoint, { method: "POST", body: new FormData(frm), headers: { Accept: "application/json" } });
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json().catch(() => ({}));
           if (data.success === false || data.success === "false") throw new Error(data.message || "refusé");
           setStatus(t("sent"), "ok");
         } else {
-          // Aucun service d'envoi configuré : mode démonstration.
           console.warn("[ARGraphic] Formulaire en mode démo : configurez data-endpoint sur <form>.");
           setStatus(t("demo"), "ok");
         }
-        form.reset();
+        frm.reset();
       } catch (err) {
         setStatus(t("errSend"), "error");
       } finally {
         btn.disabled = false;
       }
+    });
+  });
+
+  // Pages Contact / Devis : pré-remplissage depuis le lien cliqué
+  // (?univers=Vin depuis une carte, ?formule=Signature depuis Tarifs).
+  const params = new URLSearchParams(location.search);
+  function prefillFromParams() {
+    const univers = (params.get("univers") || "").slice(0, 40);
+    const formule = (params.get("formule") || "").slice(0, 40);
+    $$("[data-param]").forEach((input) => { input.value = (params.get(input.dataset.param) || "").slice(0, 40); });
+    $$("textarea[data-prefill-univers], textarea[data-prefill-formule]").forEach((ta) => {
+      if (ta.value && !ta.dataset.autofilled) return;
+      const lines = [];
+      if (formule && ta.hasAttribute("data-prefill-formule")) lines.push(t("prefillFormule").replace("{x}", formule));
+      if (univers && ta.hasAttribute("data-prefill-univers")) lines.push(t("prefillUnivers").replace("{x}", univers));
+      if (!lines.length) return;
+      ta.value = lines.join("\n") + "\n";
+      ta.dataset.autofilled = "1";
+      ta.addEventListener("input", () => { delete ta.dataset.autofilled; }, { once: true });
     });
   }
 
@@ -375,10 +482,61 @@
     send: "Send",
     langBtn: "Change language", clickAria: "Choose your universe", tickerAria: "Our universes",
     docTitle: "ARGraphic — Web designer for the drinks industry",
+    // Pages Contact / Devis / Tarifs
+    tel: "Phone", telPh: "Phone*", message: "Message", msgPh: "Your message...",
+    cityPh: "City*",
+    activity: "Your business",
+    "act.1": "Wine estate", "act.2": "Wine shop", "act.3": "Wine bar", "act.4": "Bar",
+    "act.5": "Cocktail bar", "act.6": "Coffee shop", "act.7": "Coffee roaster", "act.8": "Brewery",
+    "act.9": "Distillery", "act.10": "Spirits", "act.11": "Brand", "act.12": "Drinks creator", "act.13": "Other",
+    "c.lead": "Every drink has its own character. So should your website.",
+    "c.sub": "Based in Lyon, I work remotely everywhere. I reply within 24 hours, no strings attached.",
+    "c.send": "Send my request",
+    "c.moreTitle": "Got a more specific project?",
+    "c.moreBtn": "Request a detailed quote",
+    "c.note": "Websites for the drinks trade · Free quote · Reply within 24 h.",
+    "d.lead": "Tell me about your project",
+    "d.sub": "A few questions so I can prepare an accurate, free quote within 48 hours.",
+    "d.s1": "1. Your business", "d.s2": "2. Name of your venue or brand", "d.s3": "3. Budget and timing", "d.s4": "4. Your details",
+    "d.etab": "Venue or brand name", "d.city": "City", "d.budget": "Budget", "d.delay": "Timing",
+    "b.1": "Under €1,500", "b.2": "€1,500 to €3,000", "b.3": "€3,000 to €5,000", "b.4": "Over €5,000", "b.5": "Not sure yet",
+    "t.1": "As soon as possible", "t.2": "Within 1 to 3 months", "t.3": "No set date",
+    "d.more": "Your project", "d.morePh": "Tell me more about your project…",
+    "d.send": "Get my free quote",
+    "d.freeTitle": "Free quote, no commitment",
+    "d.freeText": "Reply within 48 h — Would you like a call to talk it through?",
+    "p.lead": "Websites that live up to your drinks and your craft.",
+    "p.sub": "Clear packages, no surprises. Free quote.",
+    "p.plansAria": "Packages",
+    "p.n1": "Essential", "p.n2": "Signature", "p.n3": "Premium",
+    "p.from": "from", "p.since": "from",
+    "p.f1a": "1 to 3 pages", "p.f1b": "Mobile-friendly", "p.f1c": "Contact form", "p.f1d": "SEO basics",
+    "p.f2a": "5 to 8 pages", "p.f2b": "Immersive pages", "p.f2c": "Custom design", "p.f2d": "Full local SEO",
+    "p.f3a": "Unlimited pages", "p.f3b": "Online shop", "p.f3c": "Special features", "p.f3d": "Multilingual",
+    "p.choose": "Choose",
+    "p.mTitle": "Maintenance & peace of mind",
+    "p.mText": "Updates, backups, small changes.",
+    "p.mPrice": "from €40/month",
+    "p.iTitle": "Included in every package",
+    "p.iText": "Mobile · HTTPS · SEO basics · Onboarding · Legal notice",
+    "p.faqAria": "Frequently asked questions",
+    q1: "How long does it take to build my website?",
+    q1a: "Allow 2 to 3 weeks on average for the Essential package, 4 to 6 weeks for Signature, and a timeline agreed together for a custom project. The schedule also depends on how quickly you send me your content (texts, photos, logo).",
+    q2: "Can I pay in instalments?",
+    q2a: "Yes. Payment is made in 3 instalments: 30% on signing, 40% when the mock-up is approved and 30% at launch. You only pay the balance once you are happy with the result.",
+    q3: "Are hosting and the domain name included?",
+    q3a: "I handle the whole setup: domain name registration, hosting and going live. Hosting and domain fees (around €50 to €100 a year) stay in your name, so your website always belongs to you.",
+    q4: "Do I provide the texts and photos?",
+    q4a: "You can provide your own content. It is even recommended: working with a photographer and sharing your own texts gives you a website that is 100% you.",
+    "p.moreTitle": "Your project doesn't fit in any box?",
+    "p.moreBtn": "Request a custom quote",
   };
   const MSG = {
     fr: {
       errFields: "Merci de renseigner un nom et un email valides.",
+      errFieldsAll: "Merci de remplir les champs marqués d’une *.",
+      prefillUnivers: "Bonjour, je souhaite un site pour l’univers « {x} ».",
+      prefillFormule: "Formule souhaitée : {x}.",
       sending: "Envoi en cours…",
       sent: "Merci ! Votre message a bien été envoyé.",
       demo: "Merci ! (démo : aucun service d'envoi n'est encore branché)",
@@ -386,6 +544,9 @@
     },
     en: {
       errFields: "Please enter a valid name and email.",
+      errFieldsAll: "Please fill in the fields marked with *.",
+      prefillUnivers: "Hello, I would like a website for the “{x}” universe.",
+      prefillFormule: "Preferred package: {x}.",
       sending: "Sending…",
       sent: "Thank you! Your message has been sent.",
       demo: "Thank you! (demo: no sending service connected yet)",
@@ -412,12 +573,14 @@
     });
     $$("[data-i18n-ph]").forEach((el) => { const v = dict[el.dataset.i18nPh]; if (v) el.placeholder = v; });
     $$("[data-i18n-aria]").forEach((el) => { const v = dict[el.dataset.i18nAria]; if (v) el.setAttribute("aria-label", v); });
-    document.title = dict.docTitle;
+    document.title = lang === "en" ? (document.body.dataset.titleEn || EN.docTitle) : FR.docTitle;
     root.lang = lang;
     const cur = $("[data-lang-current]");
     if (cur) cur.textContent = lang === "en" ? "En" : "Fr";
     $$(".lang__list [data-lang]").forEach((li) => li.setAttribute("aria-selected", String(li.dataset.lang === lang)));
     try { localStorage.setItem("argraphic-lang", lang); } catch (_) { /* stockage indisponible */ }
+    $$("textarea[data-autofilled]").forEach((ta) => { ta.value = ""; });
+    prefillFromParams();
     if (animated) { measureUnivers(); requestRender(); }
   }
 
@@ -461,6 +624,7 @@
   let saved = null;
   try { saved = localStorage.getItem("argraphic-lang"); } catch (_) { /* rien */ }
   if (saved === "en") setLang("en");
+  else prefillFromParams();
 
   applyMode();
 

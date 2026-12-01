@@ -53,3 +53,18 @@ La barre de navigation est fixe : elle suit le défilement et se resserre légè
 
 - `CI` (à chaque PR) : validation HTML, syntaxe JS, ressources manquantes, poids des images, smoke test.
 - `Déploiement GitHub Pages` : publication automatique à chaque push sur `main`.
+
+
+## Pages
+
+| Page | Fichier | Contenu |
+|---|---|---|
+| Accueil | `index.html` | Hero, univers, outro + formulaire rapide |
+| Contact | `contact.html` | Formulaire (nom, email, tél., message, activité) |
+| Tarifs | `tarifs.html` | Formules Essentiel / Signature / Premium, maintenance, FAQ |
+| Devis spécialisé | `devis.html` | Questionnaire en 4 étapes |
+
+Les styles propres aux trois pages sont dans `assets/css/pages.css` ; le JS (`main.js`) est commun.
+Les cartes et le menu déroulant ouvrent `contact.html?univers=…` (message pré-rempli) ;
+les boutons « Choisir » ouvrent `devis.html?formule=…`.
+Tous les formulaires envoient vers argraph54@gmail.com via FormSubmit.
