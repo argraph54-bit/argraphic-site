@@ -530,6 +530,8 @@
     q4a: "You can provide your own content. It is even recommended: working with a photographer and sharing your own texts gives you a website that is 100% you.",
     "p.moreTitle": "Your project doesn't fit in any box?",
     "p.moreBtn": "Request a custom quote",
+    "p.price1": "€1,200", "p.price2": "€2,500", "p.price3": "€4,500",
+    navAria: "Main navigation", homeAria: "ARGraphic — home", langList: "Language", outroAria: "ARGraphic navigation",
   };
   const MSG = {
     fr: {

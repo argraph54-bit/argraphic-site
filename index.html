@@ -34,8 +34,8 @@
   </svg>
 
   <!-- ================= NAVIGATION (fixe au scroll) ================= -->
-  <nav class="nav" aria-label="Navigation principale">
-    <a class="nav__logo" href="#top" aria-label="ARGraphic — accueil">
+  <nav class="nav" aria-label="Navigation principale" data-i18n-aria="navAria">
+    <a class="nav__logo" href="#top" aria-label="ARGraphic — accueil" data-i18n-aria="homeAria">
       <span class="nav__logo-ar">AR</span><span class="nav__logo-name">Graphic</span>
     </a>
     <a class="nav__contact" href="contact.html" data-i18n="contact">Contact</a>
@@ -45,7 +45,7 @@
         <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
       </button>
       <!-- [html-validate-disable-next prefer-native-element -- liste personnalisée conforme à la maquette, navigable au clavier] -->
-      <ul class="lang__list" role="listbox" aria-label="Langue" hidden>
+      <ul class="lang__list" role="listbox" aria-label="Langue" data-i18n-aria="langList" hidden>
         <li role="option" data-lang="fr" aria-selected="true" tabindex="-1">Fr</li>
         <li role="option" data-lang="en" aria-selected="false" tabindex="-1">En</li>
       </ul>
@@ -129,7 +129,7 @@
     </section>
 
     <!-- ================= MENU / OUTRO ================= -->
-    <section class="outro" aria-label="Navigation ARGraphic" data-outro>
+    <section class="outro" aria-label="Navigation ARGraphic" data-outro data-i18n-aria="outroAria">
       <div class="outro__sticky">
         <div class="outro__panel">
           <div class="outro__brand" data-outro-brand>

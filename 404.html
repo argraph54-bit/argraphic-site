@@ -14,7 +14,16 @@
 </head>
 <body>
   <h1>404</h1>
-  <p>Cet univers n'existe pas (encore).</p>
-  <a href="./">Retour à l'accueil</a>
+  <p data-en="This universe doesn't exist (yet).">Cet univers n'existe pas (encore).</p>
+  <a href="./" data-en="Back to home">Retour à l'accueil</a>
+  <script>
+    try {
+      if (localStorage.getItem("argraphic-lang") === "en") {
+        document.documentElement.lang = "en";
+        document.title = "Page not found — ARGraphic";
+        document.querySelectorAll("[data-en]").forEach(function (el) { el.textContent = el.getAttribute("data-en"); });
+      }
+    } catch (e) { /* stockage indisponible */ }
+  </script>
 </body>
 </html>
