@@ -33,44 +33,59 @@
     <symbol id="i-soft" viewBox="0 0 24 24"><path d="M5 8h14l-1.5 13h-11L5 8Zm-1-2h16M13 6l2-4h3M6 13h12"/></symbol>
   </svg>
 
+  <!-- ================= NAVIGATION (fixe au scroll) ================= -->
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="nav__logo" href="#top" aria-label="ARGraphic — accueil">
+      <span class="nav__logo-ar">AR</span><span class="nav__logo-name">Graphic</span>
+    </a>
+    <a class="nav__contact" href="#contact" data-i18n="contact">Contact</a>
+    <div class="lang" data-lang-select>
+      <button class="lang__btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Changer de langue" data-i18n-aria="langBtn">
+        <span data-lang-current>Fr</span>
+        <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
+      </button>
+      <!-- [html-validate-disable-next prefer-native-element -- liste personnalisée conforme à la maquette, navigable au clavier] -->
+      <ul class="lang__list" role="listbox" aria-label="Langue" hidden>
+        <li role="option" data-lang="fr" aria-selected="true" tabindex="-1">Fr</li>
+        <li role="option" data-lang="en" aria-selected="false" tabindex="-1">En</li>
+      </ul>
+    </div>
+  </nav>
+
   <!-- ================= HERO ================= -->
   <header class="hero" id="top">
     <img class="hero__bg" src="assets/img/hero-wine-glass.jpg" alt="" width="2000" height="1333" fetchpriority="high" decoding="async">
 
-    <nav class="nav" aria-label="Navigation principale">
-      <a class="nav__logo" href="#top" aria-label="ARGraphic — accueil">
-        <span class="nav__logo-ar">AR</span><span class="nav__logo-name">Graphic</span>
-      </a>
-      <a class="nav__contact" href="#contact" data-i18n="contact">Contact</a>
-      <div class="lang" data-lang-select>
-        <button class="lang__btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Changer de langue" data-i18n-aria="langBtn">
-          <span data-lang-current>Fr</span>
-          <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
-        </button>
-        <!-- [html-validate-disable-next prefer-native-element -- liste personnalisée conforme à la maquette, navigable au clavier] -->
-        <ul class="lang__list" role="listbox" aria-label="Langue" hidden>
-          <li role="option" data-lang="fr" aria-selected="true" tabindex="-1">Fr</li>
-          <li role="option" data-lang="en" aria-selected="false" tabindex="-1">En</li>
-        </ul>
-      </div>
-    </nav>
-
-    <a class="hero__click" href="#univers" aria-label="Click : choisir votre univers" data-i18n-aria="clickAria">
-      CLICK
-      <svg class="hero__click-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>
-      <svg class="hero__click-glass" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vin"/></svg>
-    </a>
+    <!-- Menu déroulant : part du verre de vin -->
+    <div class="drop" data-drop>
+      <button class="drop__btn hero__click" type="button" aria-expanded="false" aria-controls="drop-menu" aria-label="Choisir votre univers" data-i18n-aria="clickAria">
+        CLICK
+        <svg class="hero__click-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>
+        <svg class="hero__click-glass" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vin"/></svg>
+      </button>
+      <ul class="drop__menu" id="drop-menu" hidden>
+        <li><a href="#contact" data-subject="Vin" data-i18n="cat.vin">Vin</a></li>
+        <li><a href="#contact" data-subject="Spiritueux" data-i18n="cat.spiritueux">Spiritueux</a></li>
+        <li><a href="#contact" data-subject="Cocktail" data-i18n="cat.cocktail">Cocktail</a></li>
+        <li><a href="#contact" data-subject="Bière" data-i18n="cat.biere">Bière</a></li>
+        <li><a href="#contact" data-subject="Énergisante" data-i18n="cat.energisante">Énergisante</a></li>
+        <li><a href="#contact" data-subject="Soft" data-i18n="cat.soft">Soft</a></li>
+        <li><a href="#contact" data-subject="Café" data-i18n="cat.cafe">Café</a></li>
+        <li><a href="#contact" data-subject="Thé" data-i18n="cat.the">Thé</a></li>
+      </ul>
+    </div>
 
     <div class="hero__content">
       <h1 class="hero__title">
-        <span class="hero__title-ar">AR</span>
-        <span class="hero__title-graphic">Graphic</span>
+        <span class="sr-only">ARGraphic</span>
+        <span class="hero__title-ar" data-split>AR</span>
+        <span class="hero__title-graphic" data-split data-split-delay="250">Graphic</span>
       </h1>
       <p class="hero__tagline" data-i18n="tagline">À chaque univers son expérience digitale.</p>
       <p class="hero__text" data-i18n="intro">Nous créons des sites internet sur mesure pour les domaines viticoles, brasseries, coffee shops, bars et marques de boissons.</p>
     </div>
 
-    <p class="hero__choose" data-i18n="chooseShort">Choisissez votre univers !</p>
+    <p class="hero__choose" data-i18n="chooseShort" data-split data-split-delay="1100" data-split-step="45">Choisissez votre univers !</p>
 
     <!-- Animation : carrousel automatique -->
     <div class="ticker" role="group" aria-label="Univers proposés" data-i18n-aria="tickerAria">
@@ -100,9 +115,9 @@
 
         <ul class="cards" data-cards>
           <li class="card"><a href="#contact" data-subject="Vin"><img src="assets/img/vin.jpg" alt="Bouteille de vin rouge dans une éclaboussure" width="900" height="900" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.vin">Vin</span></a></li>
-          <li class="card"><a href="#contact" data-subject="Spiritueux"><img src="assets/img/spiritueux.jpg" alt="Bouteille de spiritueux ambré" width="600" height="900" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.spiritueux">Spiritueux</span></a></li>
-          <li class="card"><a href="#contact" data-subject="Cocktail"><img src="assets/img/cocktail.jpg" alt="Verre de cocktail ambré sur glaçons" width="900" height="600" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.cocktail">Cocktail</span></a></li>
-          <li class="card"><a href="#contact" data-subject="Bière"><img src="assets/img/biere.jpg" alt="Silhouette d'une bouteille de bière" width="600" height="900" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.biere">Bière</span></a></li>
+          <li class="card"><a href="#contact" data-subject="Cocktail"><img src="assets/img/cocktail.jpg" alt="Barman décorant un cocktail servi en coupe" width="244" height="244" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.cocktail">Cocktail</span></a></li>
+          <li class="card"><a href="#contact" data-subject="Spiritueux"><img src="assets/img/spiritueux.jpg" alt="Verre de whisky ambré sur glaçons" width="900" height="600" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.spiritueux">Spiritueux</span></a></li>
+          <li class="card"><a href="#contact" data-subject="Bière"><img src="assets/img/biere.jpg" alt="Verre de bière blonde mousseuse" width="244" height="244" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.biere">Bière</span></a></li>
           <li class="card"><a href="#contact" data-subject="Énergisante"><img src="assets/img/energisante.jpg" alt="Canette de boisson énergisante dans la brume" width="900" height="555" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.energisante">Énergisante</span></a></li>
           <li class="card"><a href="#contact" data-subject="Soft"><img src="assets/img/soft.jpg" alt="Verre de soda avec glaçons" width="720" height="900" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.soft">Soft</span></a></li>
           <li class="card"><a href="#contact" data-subject="Café"><img src="assets/img/cafe.jpg" alt="Latte art versé dans une tasse" width="600" height="900" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.cafe">Café</span></a></li>
@@ -133,7 +148,9 @@
 
         <footer class="footer" id="contact" data-footer>
           <h2 class="footer__title" data-i18n="contactUs">Nous contacter</h2>
-          <form class="form" data-form novalidate>
+          <form class="form" data-form novalidate action="https://formsubmit.co/argraph54@gmail.com" method="post" data-endpoint="https://formsubmit.co/ajax/argraph54@gmail.com">
+            <input type="hidden" name="_subject" value="Nouveau message depuis le site ARGraphic">
+            <input type="hidden" name="_template" value="table">
             <input type="hidden" name="sujet" value="Contact" data-subject-field>
             <div class="form__field">
               <label class="sr-only" for="nom" data-i18n="name">Nom</label>
@@ -147,6 +164,7 @@
             <p class="form__status" role="status" aria-live="polite" data-form-status></p>
           </form>
           <p class="footer__copy">© <span data-year>2026</span> ARGraphic.</p>
+          <a class="footer__mail" href="mailto:argraph54@gmail.com">argraph54@gmail.com</a>
         </footer>
       </div>
     </section>
