@@ -39,8 +39,16 @@
     const text = el.textContent.trim();
     const delay = parseInt(el.dataset.splitDelay || "0", 10);
     const step = parseInt(el.dataset.splitStep || "40", 10);
+    el.dataset.text = text;
     el.textContent = "";
-    if (!el.closest("[aria-label]") || el.closest("[aria-label]") === el) el.setAttribute("aria-label", text);
+    // Texte lisible par les lecteurs d'écran (les lettres sont masquées),
+    // sauf dans le titre qui a déjà son propre texte accessible.
+    if (!el.closest(".hero__title")) {
+      const sr = document.createElement("span");
+      sr.className = "sr-only";
+      sr.textContent = text;
+      el.appendChild(sr);
+    }
     let i = 0;
     text.split(/(\s+)/).forEach((part) => {
       if (!part) return;
@@ -385,7 +393,7 @@
     },
   };
   const FR = {};
-  $$("[data-i18n]").forEach((el) => { FR[el.dataset.i18n] = el.hasAttribute("data-split") ? el.getAttribute("aria-label") : el.textContent; });
+  $$("[data-i18n]").forEach((el) => { FR[el.dataset.i18n] = el.hasAttribute("data-split") ? el.dataset.text : el.textContent; });
   $$("[data-i18n-ph]").forEach((el) => { FR[el.dataset.i18nPh] = el.placeholder; });
   $$("[data-i18n-aria]").forEach((el) => { FR[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
   FR.docTitle = document.title;
