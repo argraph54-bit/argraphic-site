@@ -40,7 +40,7 @@ jobs:
         run: |
           python3 -m http.server 8080 >/dev/null 2>&1 &
           sleep 2
-          for p in / /contact.html /tarifs.html /devis.html /vin.html /domaine.html /cave.html /bar-a-vin.html /spiritueux.html /cocktails.html /assets/css/style.css /assets/css/pages.css /assets/css/univers.css /assets/js/main.js /assets/img/hero-wine-glass.jpg; do
+          for p in / /contact.html /tarifs.html /devis.html /vin.html /domaine.html /cave.html /bar-a-vin.html /spiritueux.html /cocktails.html /assets/css/style.css /assets/css/pages.css /assets/css/univers.css /assets/video/cocktails-hero.mp4 /assets/js/main.js /assets/img/hero-wine-glass.jpg; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$p")
             echo "$p -> $code"; [ "$code" = "200" ] || exit 1
           done

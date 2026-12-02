@@ -393,6 +393,26 @@
   }
   buildFx();
 
+  // Vidéos de fond : lecture seulement quand elles sont à l'écran
+  // (économise batterie et données), jamais en mouvement réduit.
+  const bgVideos = $$("video[data-bg-video]");
+  if (bgVideos.length) {
+    const tryPlay = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if ("IntersectionObserver" in window) {
+      const vObs = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          const v = en.target;
+          if (en.isIntersecting && !motionQuery.matches) {
+            if (v.preload === "none") v.preload = "auto";
+            tryPlay(v);
+          } else v.pause();
+        });
+      }, { rootMargin: "200px 0px" });
+      bgVideos.forEach((v) => vObs.observe(v));
+    } else if (!motionQuery.matches) bgVideos.forEach(tryPlay);
+    if (motionQuery.matches) bgVideos.forEach((v) => { v.removeAttribute("autoplay"); v.pause(); });
+  }
+
   /* ---------------------------------------------------------
      Boucle de rendu (rAF, une seule frame par scroll)
      --------------------------------------------------------- */
