@@ -651,8 +651,18 @@ button, input { font: inherit; }
   .nav__contact { height: 40px; padding: 0 22px; font-size: 14px; }
   .lang__btn, .lang__list li { font-size: 14px; }
   .drop { top: auto; bottom: calc(var(--ticker-h) + 22px); right: var(--gutter); }
-  .hero__click { font-size: 13px; }
-  .drop__menu { top: auto; bottom: calc(100% + 10px); transform-origin: 90% 100%; width: 200px; }
+  .hero__click { font-size: 13px; padding: 10px 4px; }
+  /* Menu flottant : positionné en JS (placeMenu) sous ou au-dessus du bouton */
+  .drop.is-open { animation: none; transform: none; z-index: 70; }
+  .drop.is-floating .drop__menu {
+    position: fixed;
+    top: 0; bottom: auto;
+    right: var(--gutter); left: auto;
+    width: min(260px, calc(100vw - 2 * var(--gutter)));
+    overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .drop__menu a { padding: 12px 24px; }
   .hero__click-glass { width: 20px; }
   .hero__content { padding-top: 124px; }
   .hero__choose { bottom: calc(var(--ticker-h) + 28px); font-size: 16px; }

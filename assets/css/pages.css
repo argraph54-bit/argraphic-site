@@ -332,8 +332,7 @@ a.site-footer__line:hover, a.site-footer__line:focus-visible { background-size: 
 }
 @media (max-width: 760px) {
   .page__main { padding-top: 170px; }
-  .drop--page { top: 96px; }
-  .drop--page .drop__menu { top: calc(100% + 10px); bottom: auto; transform-origin: 90% 0; }
+  .drop--page { top: 96px; bottom: auto; }
   .pinput { height: 52px; }
   .chips { gap: 12px 8px; padding: 6px 0; }
   .chip span { padding: 8px 16px; white-space: normal; }

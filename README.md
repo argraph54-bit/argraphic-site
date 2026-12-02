@@ -68,3 +68,14 @@ Les styles propres aux trois pages sont dans `assets/css/pages.css` ; le JS (`ma
 Les cartes et le menu déroulant ouvrent `contact.html?univers=…` (message pré-rempli) ;
 les boutons « Choisir » ouvrent `devis.html?formule=…`.
 Tous les formulaires envoient vers argraph54@gmail.com via FormSubmit.
+
+### Pages univers
+
+| Page | Fichier |
+|---|---|
+| Vin (choix de l'activité) | `vin.html` → `domaine.html`, `cave.html`, `bar-a-vin.html` |
+| Spiritueux (effet fumée sur le gin) | `spiritueux.html` |
+| Cocktails (pétillement du spritz) | `cocktails.html` |
+
+Styles : `assets/css/univers.css`. Photos : `assets/img/univers/` (extraites des vidéos de la maquette).
+Les cartes Vin / Spiritueux / Cocktail et le menu du verre mènent à ces pages ; les autres univers ouvrent la page Contact.

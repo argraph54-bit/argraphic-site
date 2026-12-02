@@ -78,13 +78,52 @@
     const dBtn = $(".drop__btn", drop);
     const dMenu = $(".drop__menu", drop);
     const dLinks = $$("a", dMenu);
+    const mobileMQ = window.matchMedia("(max-width: 760px)");
+    let openScrollY = 0;
+
+    // Sur mobile, le menu est placé en position fixe, juste sous (ou
+    // au-dessus) du bouton selon la place disponible, sans jamais passer
+    // sous la barre de navigation ni sortir de l'écran.
+    function placeMenu() {
+      if (!mobileMQ.matches) {
+        drop.classList.remove("is-floating");
+        ["top", "maxHeight"].forEach((k) => { dMenu.style[k] = ""; });
+        return;
+      }
+      drop.classList.add("is-floating");
+      dMenu.style.top = "0px";
+      dMenu.style.maxHeight = "";
+      const vh = window.innerHeight;
+      const nav = $(".nav");
+      const navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+      const b = dBtn.getBoundingClientRect();
+      const h = dMenu.offsetHeight;
+      const gap = 10, margin = 12;
+      const minTop = navBottom + gap;
+      let top;
+      if (b.bottom + gap + h <= vh - margin) top = b.bottom + gap;
+      else if (b.top - gap - h >= minTop) top = b.top - gap - h;
+      else top = Math.max(minTop, Math.min(b.bottom + gap, vh - margin - h));
+      top = Math.max(minTop, top);
+      dMenu.style.top = Math.round(top) + "px";
+      dMenu.style.maxHeight = Math.round(vh - margin - top) + "px";
+      dMenu.style.transformOrigin = top < b.top ? "90% 100%" : "90% 0";
+    }
+
     const setOpen = (open, focusBtn) => {
       dMenu.hidden = !open;
       dBtn.setAttribute("aria-expanded", String(open));
+      drop.classList.toggle("is-open", open);
+      if (open) { placeMenu(); openScrollY = window.scrollY; }
       if (open && dLinks[0]) dLinks[0].focus({ preventScroll: true });
       if (!open && focusBtn) dBtn.focus({ preventScroll: true });
     };
     dBtn.addEventListener("click", () => setOpen(dMenu.hidden));
+    // Le menu flottant (mobile) se ferme si on fait défiler la page.
+    window.addEventListener("scroll", () => {
+      if (!dMenu.hidden && drop.classList.contains("is-floating") && Math.abs(window.scrollY - openScrollY) > 30) setOpen(false);
+    }, { passive: true });
+    window.addEventListener("resize", () => { if (!dMenu.hidden) placeMenu(); });
     dLinks.forEach((a, i) => {
       a.addEventListener("click", () => setOpen(false));
       a.addEventListener("keydown", (e) => {
@@ -271,7 +310,7 @@
   }
 
   // Blocs qui glissent depuis la gauche à leur arrivée à l'écran.
-  const revealEls = $$("[data-reveal]");
+  const revealEls = $$("[data-reveal], .uni-page [data-split]");
   let revealObs = null;
   function setupReveal() {
     if (!revealEls.length) return;
@@ -311,6 +350,50 @@
   });
 
   /* ---------------------------------------------------------
+     3c. Pages univers : parallaxe douce des fonds et effets
+         (fumée du gin, pétillement du spritz).
+     --------------------------------------------------------- */
+  const parallaxImgs = $$(".uni-page [data-parallax]");
+  function updateParallax() {
+    if (!parallaxImgs.length) return;
+    const vh = window.innerHeight;
+    parallaxImgs.forEach((img) => {
+      const box = img.parentElement.getBoundingClientRect();
+      if (box.bottom < -50 || box.top > vh + 50) return;
+      const p = clamp((vh - box.top) / (vh + box.height)); // 0 → 1 pendant la traversée
+      img.style.setProperty("--py", ((p - 0.5) * 12).toFixed(2) + "%");
+    });
+  }
+  function resetParallax() { parallaxImgs.forEach((img) => img.style.removeProperty("--py")); }
+
+  function buildFx() {
+    $$("[data-fx]").forEach((box) => {
+      if (box.childElementCount) return;
+      const kind = box.dataset.fx;
+      const n = kind === "bubbles" ? 46 : 9;
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement("span");
+        const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+        if (kind === "bubbles") {
+          el.style.setProperty("--x", r(28, 72) + "%");
+          el.style.setProperty("--s", r(3, 11) + "px");
+          el.style.setProperty("--d", r(3.2, 7.5) + "s");
+          el.style.setProperty("--delay", r(-8, 0) + "s");
+          el.style.setProperty("--drift", r(-18, 18) + "px");
+        } else {
+          el.style.setProperty("--x", r(-30, 30) + "px");
+          el.style.setProperty("--s", r(90, 190) + "px");
+          el.style.setProperty("--d", r(7, 12) + "s");
+          el.style.setProperty("--delay", r(-12, 0) + "s");
+          el.style.setProperty("--drift", r(-90, 90) + "px");
+        }
+        box.appendChild(el);
+      }
+    });
+  }
+  buildFx();
+
+  /* ---------------------------------------------------------
      Boucle de rendu (rAF, une seule frame par scroll)
      --------------------------------------------------------- */
   let ticking = false;
@@ -320,6 +403,7 @@
     updateUnivers();
     updateOutro();
     updateFooterReveal();
+    updateParallax();
   }
   function requestRender() {
     if (!ticking) { ticking = true; window.requestAnimationFrame(render); }
@@ -329,7 +413,7 @@
     animated = !motionQuery.matches;
     root.classList.toggle("static", !animated);
     if (animated) { measureUnivers(); render(); }
-    else { resetUnivers(); resetOutro(); resetFooterReveal(); }
+    else { resetUnivers(); resetOutro(); resetFooterReveal(); resetParallax(); }
     setupReveal();
   }
 
@@ -531,6 +615,69 @@
     "p.moreTitle": "Your project doesn't fit in any box?",
     "p.moreBtn": "Request a custom quote",
     "p.price1": "€1,200", "p.price2": "€2,500", "p.price3": "€4,500",
+    // Pages univers (vin, domaine, cave, bar à vin, spiritueux, cocktails)
+    "u.allin": "Website design, Google ranking, social media: it's all taken care of.",
+    "u.quote48": "Free quote, reply within 48 h.",
+    "u.askQuote": "Request a quote",
+    "u.seePrices": "See pricing",
+    "contactMe": "Contact me",
+    "v.h1": "Estates, wine shops, wine bars: websites worthy of your wines.",
+    "v.sub": "Choose your wine business.",
+    "v.c1": "Wine estate",
+    "v.c2": "Wine shop",
+    "v.c3": "Wine bar",
+    "v.choices": "Your wine business",
+    "do.h": "Every wine has its story. So should your website.",
+    "do.hs": "Let people taste your world before the very first sip.",
+    "do.2": "Here, every sip tells of the terroir.",
+    "do.2s": "Introduce your customers to your tastings.",
+    "do.2c": "Book a tasting",
+    "do.alt": "Red wine being poured into a glass outdoors",
+    "do.3": "Show your customers your world.",
+    "do.3s": "Through a tour and a stroll among your cellars and vines!",
+    "do.3c": "Book a visit",
+    "do.4": "You make the wine, I take care of the rest.",
+    "ca.h": "One wine shop, a thousand stories to tell.",
+    "ca.hs": "Showcase your whole range online.",
+    "ca.hc": "Discover the list",
+    "ca.2": "Good wine also means good advice.",
+    "ca.2s": "Your selections and favourites, in the spotlight.",
+    "ca.2c": "See our favourites",
+    "ca.alt": "Red wine poured at a wine shop counter",
+    "ca.3": "Order online, collect in store.",
+    "ca.3s": "Click and collect, gift boxes, delivery.",
+    "ca.3c": "Build a gift box",
+    "ca.4": "You choose the wines, I take care of the rest.",
+    "ba.h": "Some places just make you want to linger.",
+    "ba.hs": "Make people want to walk in.",
+    "ba.hc": "Discover the venue",
+    "ba.2": "A menu to savour before it's even served.",
+    "ba.2s": "Your wine list and sharing boards, always up to date online.",
+    "ba.2c": "See the menu",
+    "ba.alt": "Two glasses of white wine clinking on a wooden table",
+    "ba.3": "The best evenings start with a booking.",
+    "ba.3s": "Online booking, private hire, tasting evenings.",
+    "ba.3c": "Book a table",
+    "ba.4": "You pour the wine, I take care of the rest.",
+    "sp.h": "Years of patience in every drop.",
+    "sp.hs": "Tell the story of your casks and your blends.",
+    "sp.hc": "Discover the range",
+    "sp.2": "Every botanical has its secret.",
+    "sp.2s": "Showcase your recipes and ingredients.",
+    "sp.2c": "Discover the botanicals",
+    "sp.3": "Island sunshine, aged in oak.",
+    "sp.3s": "Take your customers on a journey to the source.",
+    "sp.3c": "Discover the range",
+    "sp.4": "You create the exceptional, I take care of the rest.",
+    "co.h": "The perfect pour, down to the millilitre.",
+    "co.hs": "Showcase your bartenders' craft.",
+    "co.2": "The detail that makes all the difference.",
+    "co.2s": "A cocktail menu that tempts, photo by photo.",
+    "co.2c": "See the menu",
+    "co.3": "A place to experience as much as to drink.",
+    "co.3s": "Online booking, private hire, themed nights.",
+    "co.3c": "Book a table",
+    "co.4": "You create the cocktails, I take care of the rest.",
     navAria: "Main navigation", homeAria: "ARGraphic — home", langList: "Language", outroAria: "ARGraphic navigation",
   };
   const MSG = {
@@ -559,6 +706,7 @@
   $$("[data-i18n]").forEach((el) => { FR[el.dataset.i18n] = el.hasAttribute("data-split") ? el.dataset.text : el.textContent; });
   $$("[data-i18n-ph]").forEach((el) => { FR[el.dataset.i18nPh] = el.placeholder; });
   $$("[data-i18n-aria]").forEach((el) => { FR[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
+  $$("[data-i18n-alt]").forEach((el) => { FR[el.dataset.i18nAlt] = el.getAttribute("alt"); });
   FR.docTitle = document.title;
 
   let lang = "fr";
@@ -575,6 +723,7 @@
     });
     $$("[data-i18n-ph]").forEach((el) => { const v = dict[el.dataset.i18nPh]; if (v) el.placeholder = v; });
     $$("[data-i18n-aria]").forEach((el) => { const v = dict[el.dataset.i18nAria]; if (v) el.setAttribute("aria-label", v); });
+    $$("[data-i18n-alt]").forEach((el) => { const v = dict[el.dataset.i18nAlt]; if (v) el.setAttribute("alt", v); });
     document.title = lang === "en" ? (document.body.dataset.titleEn || EN.docTitle) : FR.docTitle;
     root.lang = lang;
     const cur = $("[data-lang-current]");
