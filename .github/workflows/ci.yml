@@ -14,7 +14,7 @@ jobs:
         with:
           node-version: 20
       - name: Validation HTML
-        run: npx --yes html-validate@8 index.html contact.html tarifs.html devis.html 404.html
+        run: npx --yes html-validate@8 *.html
       - name: Syntaxe JavaScript
         run: node --check assets/js/main.js
       - name: Ressources locales référencées
@@ -40,7 +40,7 @@ jobs:
         run: |
           python3 -m http.server 8080 >/dev/null 2>&1 &
           sleep 2
-          for p in / /contact.html /tarifs.html /devis.html /assets/css/style.css /assets/css/pages.css /assets/js/main.js /assets/img/hero-wine-glass.jpg; do
+          for p in / /contact.html /tarifs.html /devis.html /vin.html /domaine.html /cave.html /bar-a-vin.html /spiritueux.html /cocktails.html /assets/css/style.css /assets/css/pages.css /assets/css/univers.css /assets/js/main.js /assets/img/hero-wine-glass.jpg; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$p")
             echo "$p -> $code"; [ "$code" = "200" ] || exit 1
           done

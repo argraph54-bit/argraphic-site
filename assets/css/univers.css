@@ -1,0 +1,269 @@
+/* =========================================================
+   ARGraphic — pages univers
+   (vin, domaine, cave, bar à vin, spiritueux, cocktails)
+   Complète style.css + pages.css. --accent est défini par page.
+   ========================================================= */
+
+.uni-page {
+  --accent: #6d1a2a;
+  --serif: "Cormorant", "Cormorant Garamond", Georgia, serif;
+  --manrope: "Manrope", "Montserrat", system-ui, sans-serif;
+  background: #0d0d0d;
+}
+.u-main { display: block; }
+
+/* --- Sections plein écran --- */
+.u-sec {
+  position: relative; isolation: isolate;
+  min-height: calc(var(--vh, 1vh) * 100);
+  display: flex; align-items: center;
+  padding: clamp(120px, 12vw, 170px) var(--gutter) clamp(60px, 8vw, 90px);
+  overflow: hidden;
+}
+.u-sec__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #0d0d0d; }
+.u-sec__media img,
+.u-split__media img {
+  width: 100%; height: 112%;
+  object-fit: cover;
+  transform: translate3d(0, var(--py, 0%), 0) scale(1.06);
+  transition: transform 1.6s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+.u-sec__media img { position: absolute; left: 0; top: -6%; }
+/* Zoom lent à l'arrivée (« Ken Burns ») */
+.js-reveal .u-sec__media img { animation: kenburns 18s ease-out both; }
+@keyframes kenburns { from { scale: 1.12; } to { scale: 1; } }
+/* Voile pour la lisibilité du texte */
+.u-sec--bg::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .25) 55%, rgba(0, 0, 0, .1) 100%);
+  pointer-events: none;
+}
+.u-sec--bottom { align-items: flex-end; }
+
+/* Le vin bouge légèrement (héros des pages vin) */
+.u-sec__media--sway img { animation: kenburns 18s ease-out both, uniSway 9s 1s ease-in-out infinite alternate; }
+@keyframes uniSway {
+  0%   { rotate: 0deg;   translate: 0 0; }
+  50%  { rotate: -.6deg; translate: -.6% .4%; }
+  100% { rotate: .5deg;  translate: .5% -.5%; }
+}
+
+.u-sec__content {
+  position: relative;
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: clamp(10px, 1.2vw, 16px);
+  color: var(--paper-2, #fafafa);
+}
+
+/* --- Typographie --- */
+.u-title {
+  font-family: var(--serif); font-weight: 700;
+  line-height: 1.02; letter-spacing: -.005em;
+  max-width: 15.5ch;
+  text-wrap: balance;
+}
+.u-title--xl { font-size: clamp(44px, 6.67vw, 96px); }
+.u-title--lg { font-size: clamp(36px, 4.45vw, 64px); max-width: 20ch; }
+.u-title--ink { color: #000; max-width: 13ch; }
+.u-sub {
+  font-family: var(--serif); font-weight: 600; font-style: italic;
+  font-size: clamp(21px, 2.22vw, 32px); line-height: 1.2;
+  max-width: 34ch;
+  margin-bottom: clamp(12px, 2.2vw, 30px);
+}
+.u-sub--ink { color: #000; font-size: clamp(22px, 2.78vw, 40px); }
+.u-brand {
+  font-weight: 900; font-size: clamp(40px, 4.45vw, 64px);
+  letter-spacing: -.03em; line-height: 1.1;
+}
+.u-brand .shine { -webkit-text-fill-color: transparent; }
+.u-brand--hero { font-size: clamp(46px, 4.45vw, 64px); }
+.u-strong { font-weight: 800; font-size: clamp(16px, 1.67vw, 24px); line-height: 1.35; max-width: 60ch; }
+.u-strong--hero { margin-top: 6px; }
+.u-note { font-weight: 500; font-style: italic; font-size: clamp(16px, 1.67vw, 24px); }
+
+/* Titres lettre par lettre : en pause tant qu'ils ne sont pas à l'écran */
+.js-reveal .uni-page [data-split]:not(.is-in) .split-char { animation-play-state: paused; }
+
+/* --- Boutons --- */
+.u-btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none; cursor: pointer;
+  transition: color .45s cubic-bezier(.65, 0, .35, 1), transform .35s var(--ease-out), box-shadow .35s var(--ease-out), border-color .35s;
+}
+/* Remplissage qui monte du bas, comme un chargement */
+.u-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--accent);
+  transform: scaleY(0); transform-origin: 50% 100%;
+  transition: transform .6s cubic-bezier(.65, 0, .35, 1);
+}
+.u-btn:hover::before, .u-btn:focus-visible::before { transform: scaleY(1); }
+.u-btn:hover, .u-btn:focus-visible { transform: translateY(-3px); }
+.u-btn:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
+
+/* Bouton blanc (Manrope) des sections photo */
+.u-btn--paper {
+  padding: 10px 20px; border-radius: 20px;
+  background: var(--white); color: #000;
+  font-family: var(--manrope); font-weight: 700; font-size: clamp(20px, 2.78vw, 40px); line-height: 1.2;
+  filter: drop-shadow(0 4px 7px rgba(255, 255, 255, .5));
+}
+.u-btn--paper:hover, .u-btn--paper:focus-visible { color: var(--white); box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 55%, transparent); }
+
+/* Bouton contour couleur du thème (section claire) */
+.u-btn--outline {
+  padding: 10px 18px; border-radius: 20px;
+  border: 1.5px solid var(--accent); color: var(--accent);
+  font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 4.45vw, 64px); line-height: 1.1;
+  background: transparent;
+  white-space: nowrap;
+}
+.u-btn--outline:hover, .u-btn--outline:focus-visible { color: var(--white); box-shadow: 0 14px 34px color-mix(in srgb, var(--accent) 40%, transparent); }
+.u-btn--outline:focus-visible { outline-color: var(--accent); }
+
+/* « Demander un devis » */
+.u-btn--quote {
+  padding: 20px; border-radius: 10px;
+  background: var(--paper-2, #fafafa); color: #0d0d0d;
+  font-weight: 700; font-size: clamp(20px, 2.22vw, 32px); line-height: 1.2;
+  filter: drop-shadow(0 4px 7px rgba(255, 255, 255, .5));
+}
+.u-btn--quote:hover, .u-btn--quote:focus-visible { color: var(--white); }
+
+.u-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-weight: 500; font-style: italic; font-size: clamp(20px, 2.22vw, 32px);
+  color: var(--white); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size .35s var(--ease-out);
+}
+.u-link svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease-out); }
+.u-link:hover, .u-link:focus-visible { background-size: 100% 1.5px; outline: none; }
+.u-link:hover svg, .u-link:focus-visible svg { transform: translateX(6px); }
+
+.u-cta-row { display: grid; gap: 14px; margin-top: clamp(30px, 6vw, 90px); }
+.u-cta-row__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 24px clamp(30px, 7vw, 100px); }
+.u-sec--cta::after { background: rgba(0, 0, 0, .35); }
+
+/* --- Section claire avec photo à gauche --- */
+.u-sec--split {
+  background: var(--paper-2, #fafafa);
+  padding-left: 0;
+  align-items: stretch;
+}
+.u-split__media {
+  position: relative; overflow: hidden;
+  flex: 0 0 clamp(300px, 36.5vw, 540px);
+  margin: calc(-1 * clamp(120px, 12vw, 170px)) 0 calc(-1 * clamp(60px, 8vw, 90px));
+  border-radius: 0 10px 10px 0;
+}
+.u-split__media img { position: absolute; inset: -6% 0 auto; height: 112%; }
+.u-split__content { justify-content: center; padding-left: clamp(30px, 8vw, 115px); gap: clamp(16px, 2vw, 30px); }
+.u-split__content .u-sub { margin-bottom: 0; }
+
+/* --- Page « vin » : choix de l'activité --- */
+.u-sec--select .u-sec__content { gap: 10px; }
+.u-sec--select::after { background: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .45)); }
+.u-choices {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 24px clamp(30px, 16vw, 240px);
+  width: 100%; margin-top: clamp(80px, 14vw, 200px);
+}
+.u-pill {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 10px 20px; border-radius: 30px;
+  border: 1px solid var(--white); color: var(--white);
+  font-weight: 500; font-size: clamp(22px, 2.5vw, 36px); line-height: 1.2;
+  text-decoration: none; white-space: nowrap;
+  transition: color .5s cubic-bezier(.65, 0, .35, 1), transform .35s var(--ease-out), box-shadow .35s;
+}
+.u-pill::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--white);
+  transform: scaleY(0); transform-origin: 50% 100%;
+  transition: transform .6s cubic-bezier(.65, 0, .35, 1);
+}
+.u-pill:hover, .u-pill:focus-visible { color: #000; transform: translateY(-3px); box-shadow: 0 10px 34px rgba(255, 255, 255, .25); outline: none; }
+.u-pill:hover::before, .u-pill:focus-visible::before { transform: scaleY(1); }
+
+/* --- Effet fumée (gin) --- */
+.fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.u-sec__content { z-index: 1; }
+.fx--smoke { inset: auto; left: 16%; top: -4%; width: 34%; height: 62%; mix-blend-mode: screen; }
+.fx--smoke span {
+  position: absolute; left: calc(50% + var(--x)); bottom: 0;
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 240, 240, .55) 0%, rgba(220, 220, 220, .2) 42%, transparent 70%);
+  filter: blur(12px);
+  opacity: 0;
+  animation: smoke var(--d) var(--delay) linear infinite;
+}
+@keyframes smoke {
+  0%   { transform: translate3d(0, 0, 0) scale(.35); opacity: 0; }
+  15%  { opacity: .9; }
+  60%  { opacity: .45; }
+  100% { transform: translate3d(var(--drift), -150%, 0) scale(1.9); opacity: 0; }
+}
+
+/* --- Effet pétillement (spritz) : bulles qui montent --- */
+.fx--bubbles span {
+  position: absolute; left: var(--x); bottom: -4%;
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 0 6px rgba(255, 255, 255, .35);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .9) 0 18%, rgba(255, 255, 255, .15) 40%, transparent 70%);
+  opacity: 0;
+  animation: bubble var(--d) var(--delay) cubic-bezier(.4, 0, .6, 1) infinite;
+}
+@keyframes bubble {
+  0%   { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  10%  { opacity: .9; }
+  50%  { transform: translate3d(calc(var(--drift) * -1), -45vh, 0) scale(1); }
+  85%  { opacity: .7; }
+  100% { transform: translate3d(var(--drift), -92vh, 0) scale(1.15); opacity: 0; }
+}
+
+/* --- Footer « Me contacter » (blanc, comme l'accueil) --- */
+.site-footer--form { border-radius: 40px 40px 0 0; }
+.site-footer--form .site-footer__inner { min-height: 496px; gap: clamp(16px, 2vw, 28px); padding-bottom: 80px; }
+.qf__title { font-weight: 800; font-size: clamp(26px, 2.78vw, 40px); text-transform: uppercase; color: #000; }
+.qf__form { width: min(500px, 100%); gap: 20px; }
+.qf__form input { height: clamp(52px, 4.9vw, 70px); background: rgba(223, 223, 223, .6); font-weight: 900; font-size: clamp(20px, 2.5vw, 36px); color: #000; }
+.qf__form input::placeholder { color: rgba(0, 0, 0, .4); }
+.qf__form .form__submit { height: clamp(52px, 4.9vw, 70px); font-weight: 900; font-size: clamp(20px, 2.5vw, 36px); }
+.qf__copy {
+  position: absolute; left: var(--gutter); bottom: 24px;
+  font-weight: 900; font-size: clamp(22px, 2.5vw, 36px); letter-spacing: -.08em; color: #000;
+}
+
+/* --- Menu déroulant sur fond sombre --- */
+.drop--uni { z-index: 40; }
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .u-sec--split { flex-direction: column; padding: 0 0 clamp(60px, 8vw, 90px); }
+  .u-split__media { flex: none; height: 58vh; margin: 0; border-radius: 0 0 16px 16px; }
+  .u-split__content { padding: 40px var(--gutter) 0; }
+}
+@media (max-width: 760px) {
+  .u-sec { padding-top: 170px; }
+  .u-sec--bg::after { background: linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, .6)); }
+  .u-title { max-width: none; }
+  .u-btn--outline { white-space: normal; text-align: center; }
+  .u-choices { flex-direction: column; align-items: center; margin-top: 56px; gap: 18px; }
+  .fx--smoke { left: 10%; width: 60%; }
+  .site-footer--form .site-footer__inner { min-height: 440px; }
+  .qf__copy { left: 50%; transform: translateX(-50%); white-space: nowrap; bottom: 20px; }
+  .drop--uni { top: 104px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-sec__media img, .u-split__media img { animation: none !important; transform: none; transition: none; }
+  .fx { display: none; }
+}

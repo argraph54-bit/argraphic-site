@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr" class="static">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cocktails — ARGraphic</title>
+  <meta name="description" content="Un site pour votre bar à cocktails : carte en photos, savoir-faire des barmans, réservations. Devis gratuit sous 48 h.">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,600;0,700;1,600&family=Manrope:wght@700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/univers.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-title-en="Cocktails — ARGraphic" class="page page--dark uni-page uni--cocktails" style="--accent: #e8743b">
+  <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
+
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="i-vin" viewBox="0 0 24 24"><path d="M7 3h10l-.6 5.2A4.5 4.5 0 0 1 12 12.2a4.5 4.5 0 0 1-4.4-4L7 3Zm.4 4h9.2M12 12.2V20m-4 1h8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+  </svg>
+
+  <!-- ================= NAVIGATION ================= -->
+  <nav class="nav" aria-label="Navigation principale" data-i18n-aria="navAria">
+    <a class="nav__logo" href="./" aria-label="ARGraphic — accueil" data-i18n-aria="homeAria">
+      <span class="nav__logo-ar">AR</span><span class="nav__logo-name">Graphic</span>
+    </a>
+    <a class="nav__contact" href="contact.html" data-i18n="contact">Contact</a>
+    <div class="lang" data-lang-select>
+      <button class="lang__btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Changer de langue" data-i18n-aria="langBtn">
+        <span data-lang-current>Fr</span>
+        <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
+      </button>
+      <!-- [html-validate-disable-next prefer-native-element -- liste personnalisée conforme à la maquette, navigable au clavier] -->
+      <ul class="lang__list" role="listbox" aria-label="Langue" data-i18n-aria="langList" hidden>
+        <li role="option" data-lang="fr" aria-selected="true" tabindex="-1">Fr</li>
+        <li role="option" data-lang="en" aria-selected="false" tabindex="-1">En</li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Menu déroulant (version blanche, pages sombres) -->
+  <div class="drop drop--page drop--uni" data-drop>
+    <button class="drop__btn hero__click" type="button" aria-expanded="false" aria-controls="drop-menu" aria-label="Choisir votre univers" data-i18n-aria="clickAria">
+      CLICK
+      <svg class="hero__click-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg>
+      <svg class="hero__click-glass" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-vin"/></svg>
+    </button>
+    <ul class="drop__menu" id="drop-menu" hidden>
+      <li><a href="vin.html" data-i18n="cat.vin">Vin</a></li>
+      <li><a href="spiritueux.html" data-i18n="cat.spiritueux">Spiritueux</a></li>
+      <li><a href="cocktails.html" data-i18n="cat.cocktail">Cocktail</a></li>
+      <li><a href="contact.html?univers=Bi%C3%A8re" data-i18n="cat.biere">Bière</a></li>
+      <li><a href="contact.html?univers=%C3%89nergisante" data-i18n="cat.energisante">Énergisante</a></li>
+      <li><a href="contact.html?univers=Soft" data-i18n="cat.soft">Soft</a></li>
+      <li><a href="contact.html?univers=Caf%C3%A9" data-i18n="cat.cafe">Café</a></li>
+      <li><a href="contact.html?univers=Th%C3%A9" data-i18n="cat.the">Thé</a></li>
+    </ul>
+  </div>
+
+  <main id="contenu" class="u-main">
+
+    <section class="u-sec u-sec--bg u-sec--hero" data-uni-sec>
+      <div class="u-sec__media" aria-hidden="true"><img src="assets/img/univers/cocktails-hero.jpg" alt="" decoding="async" data-parallax></div>
+      <div class="u-sec__content">
+        <h1 class="u-title u-title--xl" data-split data-split-step="22" data-i18n="co.h">Le geste juste, au millilitre près.</h1>
+        <p class="u-sub" data-reveal data-i18n="co.hs">Mettez en avant le savoir-faire de vos barmans.</p>
+      </div>
+    </section>
+
+    <section class="u-sec u-sec--bg " data-uni-sec>
+      <div class="u-sec__media" aria-hidden="true"><img src="assets/img/univers/cocktails-detail.jpg" alt="" loading="lazy" decoding="async" data-parallax></div>
+      <div class="u-sec__content">
+        <h2 class="u-title u-title--lg" data-split data-split-step="18" data-i18n="co.2">Le détail qui fait toute la différence.</h2>
+        <p class="u-sub" data-reveal data-i18n="co.2s">Une carte de cocktails qui donne envie, photo par photo.</p>
+        <a class="u-btn u-btn--paper" href="devis.html?univers=Bar%20%C3%A0%20cocktails" data-reveal><span data-i18n="co.2c">Voir la carte</span></a>
+      </div>
+    </section>
+
+    <section class="u-sec u-sec--bg " data-uni-sec>
+      <div class="u-sec__media" aria-hidden="true"><img src="assets/img/univers/cocktails-lieu.jpg" alt="" loading="lazy" decoding="async" data-parallax></div>
+      <div class="u-sec__content">
+        <h2 class="u-title u-title--lg" data-split data-split-step="18" data-i18n="co.3">Un lieu qui se vit autant qu'il se boit.</h2>
+        <p class="u-sub" data-reveal data-i18n="co.3s">Réservation en ligne, privatisation, soirées à thème.</p>
+        <a class="u-btn u-btn--paper" href="devis.html?univers=Bar%20%C3%A0%20cocktails" data-reveal><span data-i18n="co.3c">Réserver une table</span></a>
+      </div>
+    </section>
+
+    <section class="u-sec u-sec--bg u-sec--cta u-sec--spritz" data-uni-sec>
+      <div class="u-sec__media" aria-hidden="true"><img src="assets/img/univers/cocktails-spritz.jpg" alt="" loading="lazy" decoding="async" data-parallax></div>
+      <div class="fx fx--bubbles" aria-hidden="true" data-fx="bubbles"></div>
+      <div class="u-sec__content" data-footer-fade>
+        <p class="u-brand"><span class="shine">ARGraphic</span></p>
+        <p class="u-title u-title--lg" data-split data-split-step="18" data-i18n="co.4">Vous créez les cocktails, je m'occupe du reste.</p>
+        <p class="u-strong" data-reveal data-i18n="u.allin">Création du site, référencement Google, réseaux sociaux : tout est pris en main.</p>
+        <div class="u-cta-row" data-reveal>
+          <p class="u-note" data-i18n="u.quote48">Devis gratuit, réponse sous 48 h.</p>
+          <div class="u-cta-row__btns">
+            <a class="u-btn u-btn--quote" href="devis.html?univers=Bar%20%C3%A0%20cocktails"><span data-i18n="u.askQuote">Demander un devis</span></a>
+            <a class="u-link" href="tarifs.html"><span data-i18n="u.seePrices">Voir les tarifs</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER : me contacter ================= -->
+  <footer class="site-footer site-footer--light site-footer--form" data-footer-reveal>
+    <div class="site-footer__inner">
+      <h2 class="qf__title" data-i18n="contactMe">Me contacter</h2>
+      <form class="form qf__form" data-form novalidate action="https://formsubmit.co/argraph54@gmail.com" method="post" data-endpoint="https://formsubmit.co/ajax/argraph54@gmail.com">
+        <input type="hidden" name="_subject" value="Nouveau message depuis le site ARGraphic">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="page" value="Cocktails">
+        <div class="form__field">
+          <label class="sr-only" for="qf-nom" data-i18n="name">Nom</label>
+          <input id="qf-nom" name="nom" type="text" autocomplete="name" required maxlength="80" placeholder="Nom*" data-i18n-ph="namePh">
+        </div>
+        <div class="form__field">
+          <label class="sr-only" for="qf-email">Email</label>
+          <input id="qf-email" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="Email*">
+        </div>
+        <button class="form__submit" type="submit" data-i18n="send">Envoyer</button>
+        <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+      </form>
+      <p class="qf__copy">© <span data-year>2026</span> ARGraphic.</p>
+    </div>
+  </footer>
+</body>
+</html>
