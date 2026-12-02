@@ -21,17 +21,18 @@
   overflow: hidden;
 }
 .u-sec__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #0d0d0d; }
-.u-sec__media img,
-.u-split__media img {
+.u-sec__media img, .u-sec__media video,
+.u-split__media img, .u-split__media video {
+  display: block;
   width: 100%; height: 112%;
   object-fit: cover;
   transform: translate3d(0, var(--py, 0%), 0) scale(1.06);
   transition: transform 1.6s cubic-bezier(.22, 1, .36, 1);
   will-change: transform;
 }
-.u-sec__media img { position: absolute; left: 0; top: -6%; }
+.u-sec__media img, .u-sec__media video { position: absolute; left: 0; top: -6%; }
 /* Zoom lent à l'arrivée (« Ken Burns ») */
-.js-reveal .u-sec__media img { animation: kenburns 18s ease-out both; }
+.js-reveal .u-sec__media img, .js-reveal .u-sec__media video { animation: kenburns 18s ease-out both; }
 @keyframes kenburns { from { scale: 1.12; } to { scale: 1; } }
 /* Voile pour la lisibilité du texte */
 .u-sec--bg::after {
@@ -42,7 +43,7 @@
 .u-sec--bottom { align-items: flex-end; }
 
 /* Le vin bouge légèrement (héros des pages vin) */
-.u-sec__media--sway img { animation: kenburns 18s ease-out both, uniSway 9s 1s ease-in-out infinite alternate; }
+.u-sec__media--sway img, .u-sec__media--sway video { animation: kenburns 18s ease-out both, uniSway 9s 1s ease-in-out infinite alternate; }
 @keyframes uniSway {
   0%   { rotate: 0deg;   translate: 0 0; }
   50%  { rotate: -.6deg; translate: -.6% .4%; }
@@ -162,7 +163,7 @@
   margin: calc(-1 * clamp(120px, 12vw, 170px)) 0 calc(-1 * clamp(60px, 8vw, 90px));
   border-radius: 0 10px 10px 0;
 }
-.u-split__media img { position: absolute; inset: -6% 0 auto; height: 112%; }
+.u-split__media img, .u-split__media video { position: absolute; inset: -6% 0 auto; height: 112%; }
 .u-split__content { justify-content: center; padding-left: clamp(30px, 8vw, 115px); gap: clamp(16px, 2vw, 30px); }
 .u-split__content .u-sub { margin-bottom: 0; }
 
@@ -264,6 +265,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .u-sec__media img, .u-split__media img { animation: none !important; transform: none; transition: none; }
+  .u-sec__media img, .u-split__media img, .u-sec__media video, .u-split__media video { animation: none !important; transform: none; transition: none; }
   .fx { display: none; }
 }

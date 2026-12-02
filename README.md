@@ -79,3 +79,7 @@ Tous les formulaires envoient vers argraph54@gmail.com via FormSubmit.
 
 Styles : `assets/css/univers.css`. Photos : `assets/img/univers/` (extraites des vidéos de la maquette).
 Les cartes Vin / Spiritueux / Cocktail et le menu du verre mènent à ces pages ; les autres univers ouvrent la page Contact.
+
+Les fonds des pages univers sont de vraies vidéos (`assets/video/`, issues des dossiers « Page vin / Spiritueux / cocktail ») :
+12 s en boucle, sans son, 1280 px, lues uniquement quand elles sont à l'écran ; l'image de `assets/img/univers/` sert d'affiche
+et reste affichée si la vidéo ne se charge pas ou si l'utilisateur a réduit les animations.
