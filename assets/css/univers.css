@@ -60,8 +60,15 @@
 }
 
 /* --- Typographie --- */
+/* Polices de titres propres à certains univers (maquette) */
+.uni--cocktails { --title-font: "Playfair Display", Georgia, serif; --title-weight: 600; }
+.uni--cafe      { --title-font: "Fraunces", Georgia, serif; --title-weight: 700; }
+.uni--biere     { --title-font: "Bebas Neue", "Oswald", Impact, sans-serif; --title-weight: 400; }
+.uni--cocktails .u-title, .uni--cafe .u-title { line-height: 1.09; }
+.uni--biere .u-title { line-height: 1.09; letter-spacing: .01em; max-width: 17ch; }
+.uni--biere .u-sub { font-family: "Montserrat", system-ui, sans-serif; font-weight: 600; }
 .u-title {
-  font-family: var(--serif); font-weight: 700;
+  font-family: var(--title-font, var(--serif)); font-weight: var(--title-weight, 700);
   line-height: 1.02; letter-spacing: -.005em;
   max-width: 15.5ch;
   text-wrap: balance;
