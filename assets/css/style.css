@@ -410,8 +410,8 @@ button, input { font: inherit; }
 .univers__title-bottom {
   margin-top: .12em;
   font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(40px, 6.2vw, 94px);
+  font-weight: 600;
+  font-size: clamp(50px, 8vw, 121px);
   text-transform: uppercase;
 }
 
