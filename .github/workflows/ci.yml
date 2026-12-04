@@ -52,7 +52,7 @@ jobs:
       - name: Pages publiées par le déploiement
         run: |
           mkdir -p /tmp/_site
-          eval "$(grep -oE 'cp -r [^\n]*_site/' .github/workflows/deploy.yml | sed 's#_site/#/tmp/_site/#')"
+          eval "$(grep -o 'cp -r .*_site/' .github/workflows/deploy.yml | sed 's#_site/$#/tmp/_site/#')"
           for f in *.html; do
             [ -e "/tmp/_site/$f" ] || { echo "Non publiée par deploy.yml : $f"; exit 1; }
           done
