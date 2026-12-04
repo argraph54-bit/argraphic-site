@@ -22,6 +22,7 @@ jobs:
           missing=0
           for f in $(grep -ohE '(src|href)="[^"#:]+"' *.html | sed -E 's/.*="([^"?]*).*"/\1/' | sort -u); do
             [ "$f" = "./" ] && continue
+            case "$f" in /*) continue ;; esac   # chemins absolus de 404.html (GitHub Pages)
             if [ ! -e "$f" ]; then echo "Manquant : $f"; missing=1; fi
           done
           exit $missing
@@ -29,6 +30,25 @@ jobs:
         run: |
           big=$(find assets/img -type f -size +400k)
           if [ -n "$big" ]; then echo "Images trop lourdes :"; echo "$big"; exit 1; fi
+      - name: Poids des vidéos (< 2 Mo chacune)
+        run: |
+          big=$(find assets/video -type f -size +2048k)
+          if [ -n "$big" ]; then echo "Vidéos trop lourdes :"; echo "$big"; exit 1; fi
+      - name: Sitemap à jour (toutes les pages indexables)
+        run: |
+          for f in *.html; do
+            [ "$f" = "404.html" ] && continue
+            [ "$f" = "index.html" ] && continue
+            grep -q "/$f</loc>" sitemap.xml || { echo "Absente du sitemap : $f"; exit 1; }
+          done
+      - name: Balises SEO présentes sur chaque page
+        run: |
+          for f in *.html; do
+            [ "$f" = "404.html" ] && continue
+            for tag in '<title>' 'name="description"' 'rel="canonical"' 'property="og:image"' 'lang="fr"'; do
+              grep -q "$tag" "$f" || { echo "$f : $tag manquant"; exit 1; }
+            done
+          done
       - name: Pages publiées par le déploiement
         run: |
           mkdir -p /tmp/_site
@@ -40,7 +60,7 @@ jobs:
         run: |
           python3 -m http.server 8080 >/dev/null 2>&1 &
           sleep 2
-          for p in / /contact.html /tarifs.html /devis.html /vin.html /domaine.html /cave.html /bar-a-vin.html /spiritueux.html /cocktails.html /cafe.html /biere.html /assets/css/style.css /assets/css/pages.css /assets/css/univers.css /assets/video/cocktails-hero.mp4 /assets/js/main.js /assets/img/hero-wine-glass.jpg; do
+          for p in / $(ls *.html | sed 's#^#/#') /sitemap.xml /robots.txt /site.webmanifest /assets/css/style.css /assets/css/pages.css /assets/css/univers.css /assets/css/fonts.css /assets/fonts/montserrat.woff /assets/video/cocktails-hero.mp4 /assets/js/main.js /assets/img/og-image.jpg; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$p")
             echo "$p -> $code"; [ "$code" = "200" ] || exit 1
           done

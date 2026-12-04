@@ -3,7 +3,7 @@
    (complète style.css : nav, langue, menu déroulant)
    ========================================================= */
 
-.page {
+.page, .site-footer {
   --ink-2: #0d0d0d;
   --paper-2: #fafafa;
   --fs-brand: clamp(40px, 4.45vw, 64px);
@@ -309,6 +309,48 @@ a.site-footer__line:hover, a.site-footer__line:focus-visible { background-size: 
 .social:hover, .social:focus-visible { transform: translateY(-4px) rotate(-6deg) scale(1.06); outline: none; }
 .site-footer__copy { font-size: 13px; opacity: .6; margin-top: 6px; }
 
+/* --- Footer « Me contacter » (blanc, comme l'accueil) --- */
+.site-footer--form { border-radius: 40px 40px 0 0; background: #0d0d0d; }
+.site-footer--form .site-footer__inner { min-height: 496px; gap: clamp(16px, 2vw, 28px); padding-bottom: 60px; background: var(--white); border-radius: 40px 40px 0 0; }
+.qf__title { font-weight: 800; font-size: clamp(26px, 2.78vw, 40px); text-transform: uppercase; color: #000; }
+.qf__form { width: min(500px, 100%); gap: 20px; }
+.qf__form input { height: clamp(52px, 4.9vw, 70px); background: rgba(223, 223, 223, .6); font-weight: 900; font-size: clamp(20px, 2.5vw, 36px); color: #000; }
+.qf__form input::placeholder { color: rgba(0, 0, 0, .4); }
+.qf__form .form__submit { height: clamp(52px, 4.9vw, 70px); font-weight: 900; font-size: clamp(20px, 2.5vw, 36px); }
+
+
+/* Bloc noir : coordonnées, réseaux, mention © sous les icônes */
+.site-footer__info {
+  display: flex; flex-direction: column; align-items: center;
+  gap: clamp(12px, 1.4vw, 20px);
+  padding: clamp(14px, 1.4vw, 20px) var(--gutter) clamp(28px, 3vw, 44px);
+  background: #0d0d0d; color: var(--white);
+  text-align: center;
+  --footer-bg: #0d0d0d; --footer-fg: var(--white);
+}
+.site-footer__info .site-footer__copy {
+  margin-top: 4px; opacity: 1;
+  font-weight: 600; font-size: clamp(14px, 1.25vw, 18px);
+  color: rgba(255, 255, 255, .72);
+}
+.site-footer--home { position: relative; z-index: 3; }
+.site-footer--home .site-footer__info { padding-top: clamp(28px, 3vw, 44px); }
+
+/* Liens légaux du footer et mention sous les formulaires */
+.site-footer__legal { font-size: 14px; color: rgba(255, 255, 255, .72); }
+.site-footer__legal a { color: inherit; text-underline-offset: 3px; }
+.site-footer__legal a:hover, .site-footer__legal a:focus-visible { color: var(--white); }
+.form__legal { margin-top: 4px; font-size: 13px; line-height: 1.4; text-align: center; opacity: .75; }
+.form__legal a { color: inherit; text-underline-offset: 2px; }
+
+/* Pages légales */
+.legal { max-width: 820px; gap: 0; }
+.legal h2 { margin: 34px 0 10px; font-weight: 800; font-size: clamp(20px, 1.9vw, 26px); }
+.legal p, .legal li { font-size: 17px; line-height: 1.65; }
+.legal ul { margin: 8px 0 0 1.2em; list-style: disc; }
+.legal a { color: inherit; text-underline-offset: 3px; }
+.legal__todo { background: #ffe27a; padding: 0 6px; border-radius: 4px; font-weight: 700; }
+
 /* Apparition douce des blocs au scroll */
 .js-reveal [data-reveal] {
   opacity: 0; transform: translate3d(-40px, 0, 0);
@@ -336,7 +378,8 @@ a.site-footer__line:hover, a.site-footer__line:focus-visible { background-size: 
   .pinput { height: 52px; }
   .chips { gap: 12px 8px; padding: 6px 0; }
   .chip span { padding: 8px 16px; white-space: normal; }
-  .site-footer__inner { min-height: 340px; }
+  .site-footer__inner { min-height: 0; }
+  .site-footer--form .site-footer__inner { min-height: 420px; }
   .site-footer__social { gap: 28px; }
 }
 @media (max-width: 380px) {
