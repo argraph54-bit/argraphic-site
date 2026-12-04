@@ -95,7 +95,7 @@ et reste affichée si la vidéo ne se charge pas ou si l'utilisateur a réduit l
 - **Polices auto-hébergées** (`assets/fonts/`, WOFF sous-ensemble latin, licence SIL OFL) : aucune requête vers Google Fonts — plus rapide et conforme RGPD.
 - **SEO** : balises `title`/`description`, URL canonique, Open Graph + Twitter (image `assets/img/og-image.jpg`), `sitemap.xml`, `robots.txt`, données structurées (ProfessionalService, FAQ).
 - **Icônes** : favicon SVG, `apple-touch-icon`, `site.webmanifest`.
-- **Pages légales** : `mentions-legales.html` et `confidentialite.html` (FR/EN). ⚠️ Compléter le **SIRET** dans `mentions-legales.html`.
+- **Pages légales** : `mentions-legales.html` et `confidentialite.html` (FR/EN).
 - **Formulaires** : FormSubmit avec piège anti-spam (`_honey`), mention RGPD sous chaque formulaire.
 - **Vapeur café/thé** : moteur de particules canvas (`main.js` §3d), arrêté hors écran et désactivé si l'utilisateur réduit les animations.
 - **CI** : validation HTML, liens, poids des images (< 400 Ko) et vidéos (< 2 Mo), sitemap, balises SEO, smoke test de toutes les pages.

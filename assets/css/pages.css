@@ -349,7 +349,6 @@ a.site-footer__line:hover, a.site-footer__line:focus-visible { background-size: 
 .legal p, .legal li { font-size: 17px; line-height: 1.65; }
 .legal ul { margin: 8px 0 0 1.2em; list-style: disc; }
 .legal a { color: inherit; text-underline-offset: 3px; }
-.legal__todo { background: #ffe27a; padding: 0 6px; border-radius: 4px; font-weight: 700; }
 
 /* Apparition douce des blocs au scroll */
 .js-reveal [data-reveal] {
