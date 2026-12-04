@@ -78,6 +78,9 @@ Tous les formulaires envoient vers argraph54@gmail.com via FormSubmit.
 | Cocktails (pétillement du spritz) | `cocktails.html` |
 | Café | `cafe.html` |
 | Bière | `biere.html` |
+| Soft (pétillement) | `soft.html` |
+| Thé (vapeur réaliste) | `the.html` |
+| Énergisante (éclairs électriques) | `energisante.html` |
 
 Styles : `assets/css/univers.css`. Photos : `assets/img/univers/` (extraites des vidéos de la maquette).
 Les cartes Vin / Spiritueux / Cocktail et le menu du verre mènent à ces pages ; les autres univers ouvrent la page Contact.
@@ -85,3 +88,15 @@ Les cartes Vin / Spiritueux / Cocktail et le menu du verre mènent à ces pages 
 Les fonds des pages univers sont de vraies vidéos (`assets/video/`, issues des dossiers « Page vin / Spiritueux / cocktail ») :
 12 s en boucle, sans son, 1280 px, lues uniquement quand elles sont à l'écran ; l'image de `assets/img/univers/` sert d'affiche
 et reste affichée si la vidéo ne se charge pas ou si l'utilisateur a réduit les animations.
+
+
+## Mise en production
+
+- **Polices auto-hébergées** (`assets/fonts/`, WOFF sous-ensemble latin, licence SIL OFL) : aucune requête vers Google Fonts — plus rapide et conforme RGPD.
+- **SEO** : balises `title`/`description`, URL canonique, Open Graph + Twitter (image `assets/img/og-image.jpg`), `sitemap.xml`, `robots.txt`, données structurées (ProfessionalService, FAQ).
+- **Icônes** : favicon SVG, `apple-touch-icon`, `site.webmanifest`.
+- **Pages légales** : `mentions-legales.html` et `confidentialite.html` (FR/EN).
+- **Formulaires** : FormSubmit avec piège anti-spam (`_honey`), mention RGPD sous chaque formulaire.
+- **Vapeur café/thé** : moteur de particules canvas (`main.js` §3d), arrêté hors écran et désactivé si l'utilisateur réduit les animations.
+- **CI** : validation HTML, liens, poids des images (< 400 Ko) et vidéos (< 2 Mo), sitemap, balises SEO, smoke test de toutes les pages.
+- `404.html` utilise des chemins absolus `/argraphic-site/…` (GitHub Pages) : à adapter en cas de nom de domaine personnalisé.

@@ -3,22 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ARGraphic — Designer web pour l'univers des boissons</title>
+  <title>ARGraphic — Designer web pour l’univers des boissons</title>
   <meta name="description" content="ARGraphic crée des sites internet sur mesure pour les domaines viticoles, brasseries, coffee shops, bars et marques de boissons.">
   <meta name="theme-color" content="#0b0b0b">
-  <meta property="og:title" content="ARGraphic — À chaque univers son expérience digitale">
-  <meta property="og:description" content="Sites internet sur mesure pour domaines viticoles, brasseries, coffee shops, bars et marques de boissons.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/hero-wine-glass.jpg">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://argraph54-bit.github.io/argraphic-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARGraphic">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:url" content="https://argraph54-bit.github.io/argraphic-site/">
+  <meta property="og:title" content="ARGraphic — Designer web pour l’univers des boissons">
+  <meta property="og:description" content="ARGraphic crée des sites internet sur mesure pour les domaines viticoles, brasseries, coffee shops, bars et marques de boissons.">
+  <meta property="og:image" content="https://argraph54-bit.github.io/argraphic-site/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ARGraphic — Designer web pour l’univers des boissons">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="preload" as="image" href="assets/img/hero-wine-glass.jpg" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
   <script src="assets/js/main.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "ARGraphic",
+  "description": "Designer web spécialisé dans les sites internet pour les métiers de la boisson : domaines viticoles, caves, bars, brasseries, coffee shops et marques de boissons.",
+  "url": "https://argraph54-bit.github.io/argraphic-site/",
+  "image": "https://argraph54-bit.github.io/argraphic-site/assets/img/og-image.jpg",
+  "logo": "https://argraph54-bit.github.io/argraphic-site/assets/img/icon-512.png",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lyon",
+    "addressCountry": "FR"
+  },
+  "areaServed": "FR",
+  "priceRange": "€€"
+}
+  </script>
 </head>
-<body>
+<body data-desc-en="ARGraphic builds bespoke websites for wineries, breweries, coffee shops, bars and drinks brands.">
   <a class="skip-link" href="#univers" data-i18n="skip">Aller au contenu</a>
 
   <!-- Sprite d'icônes (catégories) -->
@@ -68,10 +97,10 @@
         <li><a href="spiritueux.html" data-i18n="cat.spiritueux">Spiritueux</a></li>
         <li><a href="cocktails.html" data-i18n="cat.cocktail">Cocktail</a></li>
         <li><a href="biere.html" data-i18n="cat.biere">Bière</a></li>
-        <li><a href="contact.html?univers=%C3%89nergisante" data-i18n="cat.energisante">Énergisante</a></li>
-        <li><a href="contact.html?univers=Soft" data-i18n="cat.soft">Soft</a></li>
+        <li><a href="energisante.html" data-i18n="cat.energisante">Énergisante</a></li>
+        <li><a href="soft.html" data-i18n="cat.soft">Soft</a></li>
         <li><a href="cafe.html" data-i18n="cat.cafe">Café</a></li>
-        <li><a href="contact.html?univers=Th%C3%A9" data-i18n="cat.the">Thé</a></li>
+        <li><a href="the.html" data-i18n="cat.the">Thé</a></li>
       </ul>
     </div>
 
@@ -85,7 +114,7 @@
       <p class="hero__text" data-i18n="intro">Nous créons des sites internet sur mesure pour les domaines viticoles, brasseries, coffee shops, bars et marques de boissons.</p>
     </div>
 
-    <p class="hero__choose" data-i18n="chooseShort" data-split data-split-delay="1100" data-split-step="45">Choisissez votre univers !</p>
+    <p class="hero__choose" data-i18n="chooseShort" data-split data-split-delay="1100" data-split-step="45">Choisissez votre univers !</p>
 
     <!-- Animation : carrousel automatique -->
     <div class="ticker" role="group" aria-label="Univers proposés" data-i18n-aria="tickerAria">
@@ -110,7 +139,7 @@
 
         <h2 class="univers__title" id="univers-title" data-univers-title>
           <span class="univers__title-top" data-i18n="choose1">Choisissez</span>
-          <span class="univers__title-bottom" data-i18n="choose2">Votre univers !</span>
+          <span class="univers__title-bottom" data-i18n="choose2">Votre univers !</span>
         </h2>
 
         <ul class="cards" data-cards>
@@ -118,10 +147,10 @@
           <li class="card"><a href="cocktails.html"><img src="assets/img/cocktail.jpg" alt="Barman décorant un cocktail servi en coupe" width="244" height="244" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.cocktail">Cocktail</span></a></li>
           <li class="card"><a href="spiritueux.html"><img src="assets/img/spiritueux.jpg" alt="Verre de whisky ambré sur glaçons" width="900" height="600" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.spiritueux">Spiritueux</span></a></li>
           <li class="card"><a href="biere.html"><img src="assets/img/biere.jpg" alt="Verre de bière blonde mousseuse" width="244" height="244" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.biere">Bière</span></a></li>
-          <li class="card"><a href="contact.html?univers=%C3%89nergisante"><img src="assets/img/energisante.jpg" alt="Canette de boisson énergisante dans la brume" width="900" height="555" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.energisante">Énergisante</span></a></li>
-          <li class="card"><a href="contact.html?univers=Soft"><img src="assets/img/soft.jpg" alt="Verre de soda avec glaçons" width="720" height="900" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.soft">Soft</span></a></li>
+          <li class="card"><a href="energisante.html"><img src="assets/img/energisante.jpg" alt="Canette de boisson énergisante dans la brume" width="900" height="555" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.energisante">Énergisante</span></a></li>
+          <li class="card"><a href="soft.html"><img src="assets/img/soft.jpg" alt="Verre de soda avec glaçons" width="720" height="900" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.soft">Soft</span></a></li>
           <li class="card"><a href="cafe.html"><img src="assets/img/cafe.jpg" alt="Latte art versé dans une tasse" width="600" height="900" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.cafe">Café</span></a></li>
-          <li class="card"><a href="contact.html?univers=Th%C3%A9"><img src="assets/img/the.jpg" alt="Tasse de thé fumante" width="900" height="600" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.the">Thé</span></a></li>
+          <li class="card"><a href="the.html"><img src="assets/img/the.jpg" alt="Tasse de thé fumante" width="900" height="600" loading="lazy" decoding="async"><span class="card__label" data-i18n="cat.the">Thé</span></a></li>
         </ul>
 
         <a class="btn-devis" href="devis.html" data-devis data-i18n="quote">Demander un devis</a>
@@ -137,7 +166,7 @@
               <span class="shine">AR</span>
               <span class="shine">graphic.</span>
             </p>
-            <p class="outro__baseline" data-i18n="baseline">Designer web pour tout breuvages.</p>
+            <p class="outro__baseline" data-i18n="baseline">Designer web pour tous les breuvages.</p>
           </div>
           <ul class="outro__links">
             <li data-slide="left"><a class="pill-link" href="tarifs.html" data-i18n="prices">Tarifs</a></li>
@@ -147,10 +176,12 @@
         </div>
 
         <footer class="footer" id="contact" data-footer>
-          <h2 class="footer__title" data-i18n="contactUs">Nous contacter</h2>
+          <h2 class="footer__title" data-i18n="contactMe">Me contacter</h2>
           <form class="form" data-form novalidate action="https://formsubmit.co/argraph54@gmail.com" method="post" data-endpoint="https://formsubmit.co/ajax/argraph54@gmail.com">
             <input type="hidden" name="_subject" value="Nouveau message depuis le site ARGraphic">
             <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" autocomplete="off" hidden>
             <input type="hidden" name="sujet" value="Contact" data-subject-field>
             <div class="form__field">
               <label class="sr-only" for="nom" data-i18n="name">Nom</label>
@@ -162,12 +193,30 @@
             </div>
             <button class="form__submit" type="submit" data-i18n="send">Envoyer</button>
             <p class="form__status" role="status" aria-live="polite" data-form-status></p>
+            <p class="form__legal"><span data-i18n="formLegal">Vos données servent uniquement à vous répondre.</span> <a href="confidentialite.html" data-i18n="privacyMore">En savoir plus</a></p>
           </form>
-          <p class="footer__copy">© <span data-year>2026</span> ARGraphic.</p>
-          <a class="footer__mail" href="mailto:argraph54@gmail.com">argraph54@gmail.com</a>
         </footer>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer site-footer--home">
+    <div class="site-footer__info">
+      <p class="site-footer__brand"><span class="shine shine--footer">ARGraphic</span></p>
+      <a class="site-footer__line" href="mailto:argraph54@gmail.com">argraph54@gmail.com</a>
+      <a class="site-footer__line" href="tel:+33632703850">06&nbsp;32&nbsp;70&nbsp;38&nbsp;50</a>
+      <p class="site-footer__line">Lyon, France</p>
+      <ul class="site-footer__social">
+        <li><a class="social social--ig" href="https://www.instagram.com/argr.aph/" target="_blank" rel="noopener noreferrer" aria-label="Instagram ARGraphic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6" class="social__hole"/><circle cx="17.6" cy="6.4" r="1.4" class="social__hole social__dot"/></svg>
+        </a></li>
+        <li><a class="social social--in" href="https://www.linkedin.com/in/alexandre-richard-869670411/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ARGraphic">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.5"/><path class="social__hole" d="M6.2 9.6h2.6V18H6.2zM7.5 5.4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM10.6 9.6h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.6 0 3.1 1.7 3.1 3.9V18h-2.6v-4.1c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1V18h-2.7z"/></svg>
+        </a></li>
+      </ul>
+      <p class="site-footer__legal"><a href="mentions-legales.html" data-i18n="legal">Mentions légales</a> · <a href="confidentialite.html" data-i18n="privacy">Confidentialité</a></p>
+      <p class="site-footer__copy">© <span data-year>2026</span> ARGraphic.</p>
+    </div>
+  </footer>
 </body>
 </html>

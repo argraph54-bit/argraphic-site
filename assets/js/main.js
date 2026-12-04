@@ -393,6 +393,138 @@
   }
   buildFx();
 
+  /* ---------------------------------------------------------
+     3d. Vapeur réaliste (café, thé) : moteur de particules sur
+         <canvas>. Les volutes partent de la tasse (coordonnées
+         exprimées dans l'image source puis recalées selon le
+         cadrage « cover » de la vidéo), montent en ondulant,
+         s'élargissent et se dissipent.
+     --------------------------------------------------------- */
+  const steamBoxes = $$("[data-steam]");
+  if (steamBoxes.length && !motionQuery.matches) {
+    // Sprites de fumée : textures nuageuses (amas de petits halos
+    // aléatoires) pour un aspect vaporeux et irrégulier.
+    const sprites = [0, 1, 2].map((seed) => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 160;
+      const g = c.getContext("2d");
+      let r = seed * 9301 + 49297;
+      const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+      for (let k = 0; k < 46; k++) {
+        const ang = rnd() * Math.PI * 2, dist = Math.pow(rnd(), 0.7) * 52;
+        const x = 80 + Math.cos(ang) * dist, y = 80 + Math.sin(ang) * dist * 1.2;
+        const rad = 10 + rnd() * 26, a = 0.05 + rnd() * 0.09;
+        const rg = g.createRadialGradient(x, y, 0, x, y, rad);
+        rg.addColorStop(0, `rgba(255,255,255,${a})`);
+        rg.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = rg; g.fillRect(0, 0, 160, 160);
+      }
+      return c;
+    });
+
+    const engines = steamBoxes.map((box) => {
+      const sec = box.closest("[data-uni-sec]") || box.parentElement;
+      const media = sec.querySelector("video, img");
+      const canvas = document.createElement("canvas");
+      box.appendChild(canvas);
+      const ctx = canvas.getContext("2d");
+      const cfg = { x0: +box.dataset.x0, x1: +box.dataset.x1, y: +box.dataset.y, k: +box.dataset.k || 1 };
+      const st = { box, sec, media, canvas, ctx, cfg, parts: [], visible: false, w: 0, h: 0, dpr: 1, emit: null, acc: 0 };
+      return st;
+    });
+
+    function mediaAspect(m) {
+      if (!m) return 16 / 9;
+      if (m.videoWidth) return m.videoWidth / m.videoHeight;
+      if (m.naturalWidth) return m.naturalWidth / m.naturalHeight;
+      return 16 / 9;
+    }
+    function layout(e) {
+      const r = e.sec.getBoundingClientRect();
+      e.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      e.w = r.width; e.h = r.height;
+      e.canvas.width = Math.round(e.w * e.dpr); e.canvas.height = Math.round(e.h * e.dpr);
+      // cadrage « cover » : échelle et décalage de l'image source dans la section
+      const ar = mediaAspect(e.media);
+      let mw = e.w, mh = e.w / ar;
+      if (mh < e.h) { mh = e.h; mw = e.h * ar; }
+      const ox = (e.w - mw) / 2, oy = (e.h - mh) / 2;
+      e.emit = { x0: ox + e.cfg.x0 * mw, x1: ox + e.cfg.x1 * mw, y: oy + e.cfg.y * mh, scale: Math.max(0.55, Math.min(1.4, mw / 1400)) };
+    }
+    function spawn(e) {
+      const em = e.emit, sc = em.scale * e.cfg.k;
+      e.parts.push({
+        x: em.x0 + Math.random() * (em.x1 - em.x0),
+        y: em.y + (Math.random() - 0.5) * 10,
+        vy: -(26 + Math.random() * 22) * sc,
+        drift: (Math.random() - 0.5) * 14 * sc,
+        phase: Math.random() * Math.PI * 2,
+        freq: 0.6 + Math.random() * 0.8,
+        amp: (10 + Math.random() * 22) * sc,
+        size0: (40 + Math.random() * 40) * sc,
+        grow: (70 + Math.random() * 60) * sc,
+        spr: sprites[(Math.random() * sprites.length) | 0],
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.5,
+        life: 0, ttl: 4.2 + Math.random() * 2.6,
+        alpha: 0.55 + Math.random() * 0.35,
+      });
+    }
+    let last = 0, raf = 0;
+    function frame(t) {
+      raf = 0;
+      const dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016);
+      last = t;
+      let any = false;
+      engines.forEach((e) => {
+        if (!e.visible) return;
+        any = true;
+        if (!e.emit) layout(e);
+        const ctx = e.ctx;
+        ctx.setTransform(e.dpr, 0, 0, e.dpr, 0, 0);
+        ctx.clearRect(0, 0, e.w, e.h);
+        e.acc += dt * 7 * e.cfg.k;
+        while (e.acc > 1) { if (e.parts.length < 70) spawn(e); e.acc -= 1; }
+        ctx.globalCompositeOperation = "source-over";
+        e.parts = e.parts.filter((p) => {
+          p.life += dt;
+          const u = p.life / p.ttl;
+          if (u >= 1) return false;
+          p.y += p.vy * dt;
+          p.x += p.drift * dt + Math.sin(p.phase + p.life * p.freq * 2) * p.amp * dt * (0.6 + u);
+          p.rot += p.vr * dt;
+          const size = p.size0 + p.grow * p.life;
+          const a = p.alpha * Math.sin(Math.PI * Math.min(1, u * 1.15)) * (1 - u * 0.4);
+          ctx.globalAlpha = Math.max(0, a);
+          ctx.save();
+          ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.scale(1, 1.35 + u * 0.6); // volutes étirées vers le haut
+          ctx.drawImage(p.spr, -size / 2, -size / 2, size, size);
+          ctx.restore();
+          return true;
+        });
+        ctx.globalAlpha = 1;
+      });
+      if (any) raf = requestAnimationFrame(frame);
+      else last = 0;
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    const sObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        const e = engines.find((x) => x.sec === en.target);
+        if (!e) return;
+        e.visible = en.isIntersecting;
+        if (e.visible) { layout(e); kick(); }
+      });
+    }, { rootMargin: "100px 0px" });
+    engines.forEach((e) => {
+      sObs.observe(e.sec);
+      if (e.media && e.media.tagName === "VIDEO") e.media.addEventListener("loadedmetadata", () => layout(e));
+      else if (e.media) e.media.addEventListener("load", () => layout(e));
+    });
+    window.addEventListener("resize", () => engines.forEach((e) => { if (e.visible) layout(e); }));
+  }
+
   // Vidéos de fond : lecture seulement quand elles sont à l'écran
   // (économise batterie et données), jamais en mouvement réduit.
   const bgVideos = $$("video[data-bg-video]");
@@ -608,7 +740,7 @@
     "d.more": "Your project", "d.morePh": "Tell me more about your project…",
     "d.send": "Get my free quote",
     "d.freeTitle": "Free quote, no commitment",
-    "d.freeText": "Reply within 48 h — Would you like a call to talk it through?",
+    "d.freeText": "Reply within 48 h — would you like a call to talk it through?",
     "p.lead": "Websites that live up to your drinks and your craft.",
     "p.sub": "Clear packages, no surprises. Free quote.",
     "p.plansAria": "Packages",
@@ -634,8 +766,36 @@
     q4a: "You can provide your own content. It is even recommended: working with a photographer and sharing your own texts gives you a website that is 100% you.",
     "p.moreTitle": "Your project doesn't fit in any box?",
     "p.moreBtn": "Request a custom quote",
+    legal: "Legal notice", privacy: "Privacy", formLegal: "Your details are only used to reply to you.", privacyMore: "Learn more",
     "p.price1": "€1,200", "p.price2": "€2,500", "p.price3": "€4,500",
     // Pages univers (vin, domaine, cave, bar à vin, spiritueux, cocktails)
+    "so.h": "Guaranteed freshness, right down to your website.",
+    "so.hs": "From fruit to bottle. Scroll down to discover.",
+    "so.2": "Flavour starts with real ingredients.",
+    "so.2s": "Showcase your recipes and values: organic, local, additive-free.",
+    "so.2c": "Discover our flavours",
+    "so.3": "Pressed, poured, savoured.",
+    "so.3s": "Present your juices, your growers and your seasons.",
+    "so.3c": "Discover our juices",
+    "so.4": "You create the flavours, I take care of the rest.",
+    "th.h": "Take your time. So should your website.",
+    "th.hs": "From garden to cup. Scroll down to discover.",
+    "th.2": "Every leaf is picked by hand.",
+    "th.2s": "Tell the story of your teas' origins and growers.",
+    "th.2c": "Discover our origins",
+    "th.3": "A place to pause for a moment.",
+    "th.3s": "Online shop, subscriptions, tea room bookings.",
+    "th.3c": "Book a table",
+    "th.4": "You take your time, I take care of the rest.",
+    "en.h": "Your energy deserves a website to match.",
+    "en.hs": "Open, scroll, feel it.",
+    "en.2": "For those who never stop.",
+    "en.2s": "Tell the story and values of your brand.",
+    "en.2c": "Our world",
+    "en.3": "A brand is a community.",
+    "en.3s": "Ambassadors, events, social media, online shop.",
+    "en.3c": "Join the team",
+    "en.4": "You bring the energy, I take care of the rest.",
     "bi.h": "Brewed with passion. Presented with character.",
     "bi.hs": "From hop to pint. Scroll down to discover.",
     "bi.2": "Time and craft do the rest.",
@@ -764,6 +924,12 @@
     $$("[data-i18n-alt]").forEach((el) => { const v = dict[el.dataset.i18nAlt]; if (v) el.setAttribute("alt", v); });
     document.title = lang === "en" ? (document.body.dataset.titleEn || EN.docTitle) : FR.docTitle;
     root.lang = lang;
+    $$("[data-lang-block]").forEach((el) => { el.hidden = el.dataset.langBlock !== lang; });
+    const metaDesc = $('meta[name="description"]');
+    if (metaDesc) {
+      if (!metaDesc.dataset.fr) metaDesc.dataset.fr = metaDesc.content;
+      metaDesc.content = lang === "en" && document.body.dataset.descEn ? document.body.dataset.descEn : metaDesc.dataset.fr;
+    }
     const cur = $("[data-lang-current]");
     if (cur) cur.textContent = lang === "en" ? "En" : "Fr";
     $$(".lang__list [data-lang]").forEach((li) => li.setAttribute("aria-selected", String(li.dataset.lang === lang)));
