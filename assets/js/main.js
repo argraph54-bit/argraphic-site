@@ -663,7 +663,7 @@
           const res = await fetch(endpoint, { method: "POST", body: new FormData(frm), headers: { Accept: "application/json" } });
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json().catch(() => ({}));
-          if (data.success === false || data.success === "false") throw new Error(data.message || "refusé");
+          if (data.success !== true && data.success !== "true") throw new Error(data.message || "refusé");
           setStatus(t("sent"), "ok");
         } else {
           console.warn("[ARGraphic] Formulaire en mode démo : configurez data-endpoint sur <form>.");
@@ -888,7 +888,7 @@
       sending: "Envoi en cours…",
       sent: "Merci ! Votre message a bien été envoyé.",
       demo: "Merci ! (démo : aucun service d'envoi n'est encore branché)",
-      errSend: "Oups, l'envoi a échoué. Réessayez dans un instant.",
+      errSend: "Oups, l'envoi a échoué. Réessayez ou écrivez-nous à contact@argraphic.eu.",
     },
     en: {
       errFields: "Please enter a valid name and email.",
@@ -898,7 +898,7 @@
       sending: "Sending…",
       sent: "Thank you! Your message has been sent.",
       demo: "Thank you! (demo: no sending service connected yet)",
-      errSend: "Oops, sending failed. Please try again shortly.",
+      errSend: "Oops, sending failed. Please try again or email us at contact@argraphic.eu.",
     },
   };
   const FR = {};

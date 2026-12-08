@@ -43,8 +43,7 @@ serve.ps1             serveur statique local
 
 ## Formulaire de contact
 
-Le formulaire envoie les messages à **argraph54@gmail.com** via [FormSubmit](https://formsubmit.co) (gratuit, sans compte).
-Au tout premier envoi, FormSubmit envoie un e-mail d'activation à cette adresse : il faut cliquer sur le lien une seule fois pour activer la réception.
+Le formulaire envoie les messages à **argraph54@gmail.com** via [Web3Forms](https://web3forms.com) (gratuit ; clé d’accès publique dans le HTML).
 L'adresse est aussi affichée en lien `mailto:` en bas du pied de page.
 
 La barre de navigation est fixe : elle suit le défilement et se resserre légèrement après les premiers pixels.
@@ -67,7 +66,7 @@ La barre de navigation est fixe : elle suit le défilement et se resserre légè
 Les styles propres aux trois pages sont dans `assets/css/pages.css` ; le JS (`main.js`) est commun.
 Les cartes et le menu déroulant ouvrent `contact.html?univers=…` (message pré-rempli) ;
 les boutons « Choisir » ouvrent `devis.html?formule=…`.
-Tous les formulaires envoient vers argraph54@gmail.com via FormSubmit.
+Tous les formulaires envoient vers argraph54@gmail.com via Web3Forms.
 
 ### Pages univers
 
@@ -96,7 +95,7 @@ et reste affichée si la vidéo ne se charge pas ou si l'utilisateur a réduit l
 - **SEO** : balises `title`/`description`, URL canonique, Open Graph + Twitter (image `assets/img/og-image.jpg`), `sitemap.xml`, `robots.txt`, données structurées (ProfessionalService, FAQ).
 - **Icônes** : favicon SVG, `apple-touch-icon`, `site.webmanifest`.
 - **Pages légales** : `mentions-legales.html` et `confidentialite.html` (FR/EN).
-- **Formulaires** : FormSubmit avec piège anti-spam (`_honey`), mention RGPD sous chaque formulaire.
+- **Formulaires** : Web3Forms avec piège anti-spam (`botcheck`), mention RGPD sous chaque formulaire.
 - **Vapeur café/thé** : moteur de particules canvas (`main.js` §3d), arrêté hors écran et désactivé si l'utilisateur réduit les animations.
 - **CI** : validation HTML, liens, poids des images (< 400 Ko) et vidéos (< 2 Mo), sitemap, balises SEO, smoke test de toutes les pages.
 - Le site est servi à la racine du domaine `https://argraphic.eu/` (fichier `CNAME`) : `404.html` utilise donc des chemins absolus `/assets/…`. Pour tester en local, servir le dossier à la racine.
