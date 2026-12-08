@@ -43,7 +43,7 @@ serve.ps1             serveur statique local
 
 ## Formulaire de contact
 
-Le formulaire envoie les messages à **argraph54@gmail.com** via [Web3Forms](https://web3forms.com) (gratuit ; clé d’accès publique dans le HTML).
+Les formulaires envoient les messages à la boîte du propriétaire via [Web3Forms](https://web3forms.com) (gratuit ; clé d’accès publique dans le HTML). L’adresse publique du site est **contact@argraphic.eu** (redirection OVH vers la boîte du propriétaire).
 L'adresse est aussi affichée en lien `mailto:` en bas du pied de page.
 
 La barre de navigation est fixe : elle suit le défilement et se resserre légèrement après les premiers pixels.
@@ -66,7 +66,7 @@ La barre de navigation est fixe : elle suit le défilement et se resserre légè
 Les styles propres aux trois pages sont dans `assets/css/pages.css` ; le JS (`main.js`) est commun.
 Les cartes et le menu déroulant ouvrent `contact.html?univers=…` (message pré-rempli) ;
 les boutons « Choisir » ouvrent `devis.html?formule=…`.
-Tous les formulaires envoient vers argraph54@gmail.com via Web3Forms.
+Tous les formulaires envoient via Web3Forms.
 
 ### Pages univers
 
