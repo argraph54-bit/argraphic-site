@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://argraph54-bit.github.io/argraphic-site/sitemap.xml
+Sitemap: https://argraphic.eu/sitemap.xml
