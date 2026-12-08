@@ -709,6 +709,7 @@
     "cat.vin": "Wine", "cat.biere": "Beer", "cat.cocktail": "Cocktail", "cat.spiritueux": "Spirits",
     "cat.the": "Tea", "cat.cafe": "Coffee", "cat.energisante": "Energy", "cat.soft": "Soft",
     worldwide: "Web designer for every drink.",
+    health: "Excessive alcohol consumption is harmful to health. Enjoy responsibly.",
     choose1: "Choose", choose2: "Your universe!",
     quote: "Request a quote",
     baseline: "Web designer for every beverage.",
@@ -910,6 +911,35 @@
   let lang = "fr";
   function t(key) { return MSG[lang][key]; }
 
+  /* Bandeau de majorité (mémorisé dans le navigateur) */
+  const AGE = {
+    fr: { text: "Ce site présente des univers liés aux boissons alcoolisées. Êtes-vous majeur ?", yes: "Oui, j’ai 18 ans ou plus", no: "Non", label: "Vérification de l’âge" },
+    en: { text: "This site showcases universes linked to alcoholic drinks. Are you of legal drinking age?", yes: "Yes, I am 18 or over", no: "No", label: "Age check" },
+  };
+  function renderAgeGate() {
+    let seen = false;
+    try { seen = localStorage.getItem("argraphic-age") === "ok"; } catch (_) { /* stockage indisponible */ }
+    let bar = $(".age-gate");
+    if (seen) { if (bar) bar.remove(); return; }
+    const a = AGE[lang];
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.className = "age-gate";
+      bar.setAttribute("role", "region");
+      bar.innerHTML = '<p class="age-gate__text"></p><div class="age-gate__btns"><button type="button" class="age-gate__yes"></button><button type="button" class="age-gate__no"></button></div>';
+      $(".age-gate__yes", bar).addEventListener("click", () => {
+        try { localStorage.setItem("argraphic-age", "ok"); } catch (_) { /* rien */ }
+        bar.remove();
+      });
+      $(".age-gate__no", bar).addEventListener("click", () => { location.href = "https://www.alcool-info-service.fr/"; });
+      document.body.appendChild(bar);
+    }
+    bar.setAttribute("aria-label", a.label);
+    $(".age-gate__text", bar).textContent = a.text;
+    $(".age-gate__yes", bar).textContent = a.yes;
+    $(".age-gate__no", bar).textContent = a.no;
+  }
+
   function setLang(next) {
     lang = next === "en" ? "en" : "fr";
     const dict = lang === "en" ? EN : FR;
@@ -936,6 +966,7 @@
     try { localStorage.setItem("argraphic-lang", lang); } catch (_) { /* stockage indisponible */ }
     $$("textarea[data-autofilled]").forEach((ta) => { ta.value = ""; });
     prefillFromParams();
+    renderAgeGate();
     if (animated) { measureUnivers(); requestRender(); }
   }
 
@@ -979,7 +1010,7 @@
   let saved = null;
   try { saved = localStorage.getItem("argraphic-lang"); } catch (_) { /* rien */ }
   if (saved === "en") setLang("en");
-  else prefillFromParams();
+  else { prefillFromParams(); renderAgeGate(); }
 
   applyMode();
 
