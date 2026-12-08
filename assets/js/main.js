@@ -708,7 +708,7 @@
     chooseShort: "Choose your universe!",
     "cat.vin": "Wine", "cat.biere": "Beer", "cat.cocktail": "Cocktail", "cat.spiritueux": "Spirits",
     "cat.the": "Tea", "cat.cafe": "Coffee", "cat.energisante": "Energy", "cat.soft": "Soft",
-    worldwide: "Websites all around the world.",
+    worldwide: "Web designer for every drink.",
     choose1: "Choose", choose2: "Your universe!",
     quote: "Request a quote",
     baseline: "Web designer for every beverage.",
